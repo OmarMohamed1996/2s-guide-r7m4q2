@@ -297,6 +297,9 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background
 .card.pending h3 .ic{background:#fde9c2;color:#8a5a06}
 html[data-theme="dark"] .card.pending{border-color:#5a4519;background:linear-gradient(180deg,rgba(245,158,11,.08),transparent 70%)}
 .card.pending p{color:var(--ink)}
+.stepbar{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--ink);margin:18px 2px 8px}
+.stepno{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;flex:0 0 auto;margin-inline-end:6px}
+h4 .stepno{width:19px;height:19px;font-size:11px;vertical-align:middle}
 .card.confirmed{border-color:#9ed4a8;background:linear-gradient(180deg,rgba(22,163,74,.10),transparent 70%)}
 .card.confirmed h3 .ic{background:#d5f0da;color:#166534}
 html[data-theme="dark"] .card.confirmed{border-color:#2f6b41;background:linear-gradient(180deg,rgba(34,197,94,.08),transparent 70%)}
@@ -2548,7 +2551,7 @@ const COURSE = {
   }
 
   /* ---------------- storage: ملف شخصي على المتصفح + تقدم ---------------- */
-  var LS_STORE = "sop2s.store.v2", LS_DONE_OLD = "sop2s.done.v1";
+  var LS_STORE = "sop2s.store.v3", LS_DONE_OLD = "sop2s.done.v1";
   var store = null;
 
   function uid() { return "p" + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 6); }
@@ -2745,7 +2748,7 @@ const COURSE = {
     }
     var vids = list.map(function (v, i) {
       var vid = "modVideo" + (i === 0 ? "" : (i + 1));
-      var h = '<div class="video-wrap">';
+      var h = (i === 0 ? '<div class="stepbar"><span class="stepno">4</span> الفيديو</div>' : "") + '<div class="video-wrap">';
       if (list.length > 1) {
         h += '<div class="video-label"><span class="vnum">' + (i + 1) + "</span><span>" +
           esc((v.unit ? ("الوحدة " + v.unit + " · ") : "") + (v.title || ("الفيديو " + (i + 1)))) + "</span></div>";
@@ -2777,18 +2780,18 @@ const COURSE = {
   }
 
   /* ---------------- quiz ---------------- */
-  function quizNeed(n) { return Math.ceil(n * 0.8); }
+  function quizNeed(n) { return n; }
 
   function quizBlock(m) {
     var qs = m.quiz, need = quizNeed(qs.length), res = quizRes(m.id);
     var html = '<div class="card quiz" id="quizCard">';
-    html += '<h3><span class="ic">' + IC.quiz + "</span>اختبار سريع على الوحدة</h3>";
-    html += '<p class="quiz-intro">' + qs.length + (videoList(m).length ? " أسئلة على محتوى الفيديو. النجاح " : " أسئلة على محتوى الوحدة. النجاح ") + need + " من " + qs.length +
-      "، وتقدر تعيده زي ما تحب. النجاح بيحسب الوحدة مكتملة." +
+    html += '<h3><span class="stepno">6</span><span class="ic">' + IC.quiz + "</span>اختبار سريع على الوحدة</h3>";
+    html += '<p class="quiz-intro">' + qs.length + (videoList(m).length ? " أسئلة على محتوى الفيديو. لازم تجاوب " : " أسئلة على محتوى الوحدة. لازم تجاوب ") + "الأسئلة كلها صح" +
+      "، وتقدر تعيده زي ما تحب. الوحدة بتتحسب مكتملة لما كل الإجابات تبقى صح." +
       (videoList(m).length ? "" : " (الاختبار جاهز حتى لو الفيديو لسه في الإنتاج.)") + "</p>";
     if (res) {
       html += '<div class="quiz-prev' + (res.passed ? " ok" : "") + '">آخر محاولة: ' + res.score + " من " + res.total +
-        (res.passed ? " — ناجح ✓" : " — محتاج " + need) + "</div>";
+        (res.passed ? " — ناجح ✓" : " — محتاج كل الأسئلة صح") + "</div>";
     }
     html += qs.map(function (item, i) {
       return '<div class="qitem" data-qi="' + i + '">' +
@@ -2813,7 +2816,7 @@ const COURSE = {
     resEl.className = "quiz-result show " + (passed ? "pass" : "fail");
     resEl.innerHTML = (passed
       ? "نجحت " + st.score + " من " + m.quiz.length + " ✓"
-      : st.score + " من " + m.quiz.length + " — محتاج " + need + " عشان تنجح") +
+      : st.score + " من " + m.quiz.length + " — لازم كل الأسئلة صح عشان تنجح") +
       "<span>" + (passed ? "الوحدة دي اتحسبت مكتملة في تقدمك." : "اقرا الشرح تاني وجرّب من جديد، الاختبار مفتوح على طول.") + "</span>";
     if (passed) {
       var qc = $("#modQuizChip");
@@ -3000,11 +3003,12 @@ const COURSE = {
       var sp = sp0.en ? sp0 : (findSrc(sp0.no) || sp0);
       var h = '<div class="srcpage">';
       var no = sp0.no || sp.no;
+      h += '<div class="stepbar"><span class="stepno">1</span> صفحة الدليل المطبوع</div>';
       h += '<div class="sp-head"><span>صفحة <span dir="ltr">' + esc(String(no)) + '</span> من الدليل المطبوع</span><span class="pgno" dir="ltr">' + esc(sp.title || "") + "</span></div>";
       h += '<a class="sp-img" href="' + esc(sp.img) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(sp.img) + '" alt="صفحة ' + esc(String(no)) + ' من دليل الفرع الرسمي"></a>';
       h += '<div class="sptext">';
-      h += '<div class="col"><h4>النص الرسمي <span class="tagline of">English · as printed</span></h4><div class="en">' + (sp.en || []).join("") + "</div></div>";
-      h += '<div class="col"><h4>الترجمة العربية <span class="tagline tr">ترجمة، مش النص الرسمي</span></h4><div class="ar">' + (sp.ar || []).join("") + "</div></div>";
+      h += '<div class="col"><h4><span class="stepno">2</span> النص الرسمي <span class="tagline of">English · as printed</span></h4><div class="en">' + (sp.en || []).join("") + "</div></div>";
+      h += '<div class="col"><h4><span class="stepno">3</span> الترجمة العربية <span class="tagline tr">ترجمة، مش النص الرسمي</span></h4><div class="ar">' + (sp.ar || []).join("") + "</div></div>";
       h += "</div></div>";
       return h;
     }).join("");
@@ -3012,7 +3016,7 @@ const COURSE = {
 
   function plainBlock(m) {
     if (!m.plain || !m.plain.length) return "";
-    return '<div class="plainbox"><h3><span class="ic">' + IC.info + "</span>بالمصري البسيط: الغرض من الإجراء وإيه اللي عليك</h3>" +
+    return '<div class="plainbox"><h3><span class="stepno">5</span><span class="ic">' + IC.info + "</span>بالمصري البسيط: الغرض من الإجراء وإيه اللي عليك</h3>" +
       m.plain.map(function (x) { return "<p>" + x + "</p>"; }).join("") + "</div>";
   }
 
