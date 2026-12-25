@@ -2746,10 +2746,10 @@ const COURSE = {
 
   /* ---------------- sections ---------------- */
   var TOP_SECTIONS = [
-    { id: "ops", ar: "العمليات والأوديت", en: "Operations & Audit", ready: true },
-    { id: "bi", ar: "البيانات والتقارير", en: "BI", ready: false },
-    { id: "visual", ar: "الفجوال ميرشندازينج", en: "Visual", ready: false },
-    { id: "system", ar: "الأنظمة", en: "System", ready: false }
+    { id: "ops", ar: "SOP Audit", en: "الأوديت والتشغيل", ready: true },
+    { id: "pk", ar: "PK", en: "", ready: false },
+    { id: "odoo", ar: "Odoo", en: "", ready: false },
+    { id: "vm", ar: "VM", en: "", ready: false }
   ];
   function topSecById(id) { for (var i = 0; i < TOP_SECTIONS.length; i++) if (TOP_SECTIONS[i].id === id) return TOP_SECTIONS[i]; return null; }
   function secPct(id) { return id === "ops" ? progressPct() : 0; }
@@ -2925,6 +2925,8 @@ const COURSE = {
   }
 
   /* ---------------- quiz ---------------- */
+  /* مفتاح التصحيح: true = لازم كل الأسئلة صح عشان الوحدة تتحسب مكتملة. false = أي محاولة بتحسبها. */
+  var STRICT_PASS = false;
   function quizNeed(n) { return n; }
 
   function quizBlock(m) {
@@ -2955,13 +2957,15 @@ const COURSE = {
 
   function finishQuiz(m, st, need, resEl) {
     st.done = true;
-    var passed = st.score >= need;
+    var passed = STRICT_PASS ? (st.score >= need) : true;
     setQuizRes(m.id, { score: st.score, total: m.quiz.length, passed: passed, ts: Date.now() });
     if (passed) setDoneFlag(m.id, true);
     if (passed) track({ section: "ops", module: m.ar, pct: progressPct(), event: "progress" });
     resEl.className = "quiz-result show " + (passed ? "pass" : "fail");
     resEl.innerHTML = (passed
-      ? "نجحت " + st.score + " من " + m.quiz.length + " ✓"
+      ? (STRICT_PASS
+          ? "نجحت " + st.score + " من " + m.quiz.length + " ✓"
+          : "نتيجتك " + st.score + " من " + m.quiz.length + " — الوحدة اتسجلت")
       : st.score + " من " + m.quiz.length + " — لازم كل الأسئلة صح عشان تنجح") +
       "<span>" + (passed ? "الوحدة دي اتحسبت مكتملة في تقدمك." : "اقرا الشرح تاني وجرّب من جديد، الاختبار مفتوح على طول.") + "</span>";
     if (passed) {
