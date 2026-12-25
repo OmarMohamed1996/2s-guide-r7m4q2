@@ -478,7 +478,9 @@ html[data-theme="dark"] .pitem button{color:#9fb3c8}
       <div class="t2">2S HOME WEAR · SOP 2026</div>
     </div>
   </div>
-  <button class="icon-btn who" id="whoBtn" aria-label="الملف الشخصي والتقدم" title="تقدمي">؟</button>
+  <button class="icon-btn who" id="whoBtn" aria-label="الملف الشخصي والتقدم" title="تقدمي">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4 3.4-6.4 7.5-6.4s7.5 2.4 7.5 6.4"/></svg>
+  </button>
   <button class="icon-btn" id="logoutBtn" aria-label="تسجيل الخروج" title="تسجيل الخروج">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg>
   </button>
@@ -2675,8 +2677,8 @@ const COURSE = {
     var wb = $("#whoBtn");
     if (wb) {
       var s = (activeProfile().name || "").trim();
-      wb.textContent = s ? s.charAt(0) : "؟";
       wb.setAttribute("title", s ? ("تقدم " + s) : "تقدمي");
+      wb.setAttribute("aria-label", s ? ("تقدم " + s) : "تقدمي");
     }
   }
 
@@ -3054,7 +3056,7 @@ const COURSE = {
         '<label for="nameIn">الاسم (مطلوب)</label>' +
         '<input id="nameIn" type="text" autocomplete="name" maxlength="24" placeholder="مثال: أحمد">' +
         '<div class="acts"><button class="btn" id="nameSave" type="button">يلا نبدأ</button></div>' +
-        '<div class="sheet-err" id="nameErr" hidden>اكتب اسمك عشان تكمل</div>';
+        '<div class="sheet-err" id="nameErr" hidden>اكتب اسمك الحقيقي (حرفين على الأقل) عشان تكمل</div>';
     } else {
       var rows = store.profiles.map(function (p) {
         return '<div class="pitem' + (p.id === store.active ? " on" : "") + '">' +
@@ -3086,12 +3088,17 @@ const COURSE = {
     if (h.indexOf("/module/") === 0) route(); else renderHome();
   }
 
+  function validName(v) {
+    if (!v || v.length < 2) return false;
+    return /[\u0600-\u06FFA-Za-z]/.test(v);
+  }
+
   function wireSheet(mode) {
     var box = $("#sheet");
     var input = $("#nameIn", box);
     function save() {
-      var nmv = (input ? input.value : "").trim().slice(0, 24);
-      if (mode === "name" && !nmv) {
+      var nmv = (input ? input.value : "").trim().replace(/\s+/g, " ").slice(0, 24);
+      if (mode === "name" && !validName(nmv)) {
         var er = document.getElementById("nameErr");
         if (er) er.hidden = false;
         if (input) input.focus();
