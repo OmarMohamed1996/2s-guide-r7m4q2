@@ -307,6 +307,14 @@ html.gate-open{overflow:hidden}
 #authGate input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--line,#d7dee7);border-radius:10px;font-family:inherit;font-size:16px;text-align:left;direction:ltr}
 #authGate input:focus{outline:none;border-color:var(--navy,#0b2440)}
 #authGate .gate-err{color:#b42318;background:#fdecea;border:1px solid #f5c2c0;border-radius:9px;padding:8px;font-size:13px;font-weight:700;margin:0 0 12px}
+.sheet-err{color:#b42318;background:#fdecea;border:1px solid #f5c2c0;border-radius:9px;padding:8px;font-size:13px;font-weight:700;margin-top:10px}
+.admform{display:flex;gap:8px;margin-top:10px}
+.admform input{flex:1;padding:11px 12px;border:1.5px solid var(--line,#d7dee7);border-radius:10px;font-family:inherit;font-size:15px}
+.admform .btn{padding:0 18px;border:0;border-radius:10px;background:var(--navy,#0b2440);color:#fff;font-family:inherit;font-weight:800}
+.admtbl{overflow-x:auto;margin-top:10px}
+.admtbl table{width:100%;border-collapse:collapse;font-size:12.5px}
+.admtbl th,.admtbl td{border-bottom:1px solid var(--line,#e3e8ee);padding:7px 6px;text-align:right;white-space:nowrap}
+.admtbl th{background:var(--soft,#f3f6f9);font-weight:800}
 .seccard{display:flex;align-items:center;gap:12px;background:var(--card,#fff);border:1px solid var(--line,#e3e8ee);border-radius:16px;padding:16px 16px;margin:0 0 12px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(11,36,64,.05)}
 .seccard .sec-main{flex:1;min-width:0}
 .seccard .sec-t{font-weight:800;font-size:16px}
@@ -488,6 +496,8 @@ html[data-theme="dark"] .pitem button{color:#9fb3c8}
   </section>
 
   <section id="view-soon" class="view"></section>
+
+  <section id="view-admin" class="view"></section>
 
   <section id="view-home" class="view">
     <div class="hero">
@@ -2773,6 +2783,67 @@ const COURSE = {
       "<p>محتوى القسم ده هيضاف هنا أول ما يوصل، وبنفس الشكل: فيديو وشرح واختبار وتقدم لوحده.</p></div>";
   }
 
+  function renderAdmin() {
+    var host = $("#view-admin");
+    var key = "";
+    try { key = sessionStorage.getItem("sop2s.admkey") || ""; } catch (e) {}
+    host.innerHTML =
+      '<div class="backrow"><a href="#/">كل الأقسام</a></div>' +
+      '<div class="mod-head"><h1>لوحة المتابعة</h1>' +
+      '<div class="tags"><span class="chip">للإدارة فقط</span></div></div>' +
+      '<div class="card" id="admGate"><h3><span class="ic">' + IC.rules + "</span>مفتاح الإدارة</h3>" +
+      '<p>اكتب مفتاح الإدارة لعرض متابعة المتدربين.</p>' +
+      '<div class="admform"><input id="admKey" type="password" placeholder="مفتاح الإدارة" autocomplete="off">' +
+      '<button class="btn" id="admGo" type="button">عرض</button></div>' +
+      '<div class="sheet-err" id="admErr" hidden>المفتاح غلط</div></div>' +
+      '<div id="admBody"></div>';
+    var go = document.getElementById("admGo");
+    var inp = document.getElementById("admKey");
+    function submitKey() {
+      var k = (inp.value || "").trim();
+      if (!k) return;
+      try { sessionStorage.setItem("sop2s.admkey", k); } catch (e) {}
+      loadAdmin(k);
+    }
+    go.addEventListener("click", submitKey);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submitKey(); } });
+    if (key) loadAdmin(key);
+  }
+
+  function loadAdmin(key) {
+    var body = document.getElementById("admBody");
+    var err = document.getElementById("admErr");
+    if (!TRACK_URL) {
+      body.innerHTML = '<div class="card"><p>التتبع لسه مش متوصل.</p></div>';
+      return;
+    }
+    body.innerHTML = '<div class="card"><p>بيحمّل…</p></div>';
+    var cb = "admcb" + Date.now();
+    var done = false;
+    window[cb] = function (data) {
+      done = true;
+      if (!data || !data.ok) {
+        if (err) err.hidden = false;
+        body.innerHTML = "";
+        return;
+      }
+      if (err) err.hidden = true;
+      var rows = data.rows || [];
+      body.innerHTML = '<div class="card"><h3><span class="ic">' + IC.cases + "</span>" + rows.length + " متدرب</h3>" +
+        '<div class="admtbl"><table><thead><tr><th>الاسم</th><th>المستخدم</th><th>القسم</th><th>الوحدة</th><th>%</th><th>أول ظهور</th><th>آخر ظهور</th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return "<tr><td>" + esc(r.name || "") + "</td><td>" + esc(r.username || "") + "</td><td>" + esc(r.section || "") +
+            "</td><td>" + esc(r.module || "") + "</td><td>" + esc(String(r.percentage || 0)) + "</td><td>" + esc(String(r.first_seen || "").slice(0, 16).replace("T", " ")) +
+            "</td><td>" + esc(String(r.last_seen || "").slice(0, 16).replace("T", " ")) + "</td></tr>";
+        }).join("") + "</tbody></table></div></div>";
+      delete window[cb];
+    };
+    var sc = document.createElement("script");
+    sc.src = TRACK_URL + "?key=" + encodeURIComponent(key) + "&callback=" + cb;
+    sc.onerror = function () { if (!done) { body.innerHTML = '<div class="card"><p>مش قادر أوصل للسيرفر.</p></div>'; delete window[cb]; } };
+    document.body.appendChild(sc);
+  }
+
   function renderHome() {
     var html = "";
     SECS.forEach(function (s) {
@@ -2887,6 +2958,7 @@ const COURSE = {
     var passed = st.score >= need;
     setQuizRes(m.id, { score: st.score, total: m.quiz.length, passed: passed, ts: Date.now() });
     if (passed) setDoneFlag(m.id, true);
+    if (passed) track({ section: "ops", module: m.ar, pct: progressPct(), event: "progress" });
     resEl.className = "quiz-result show " + (passed ? "pass" : "fail");
     resEl.innerHTML = (passed
       ? "نجحت " + st.score + " من " + m.quiz.length + " ✓"
@@ -2967,11 +3039,11 @@ const COURSE = {
     var html = "";
     if (mode === "name") {
       html = '<h3>إنت مين؟</h3>' +
-        '<p class="hint">اكتب اسمك عشان المنصة تفتكر تقدمك على المتصفح ده. الاسم اختياري، وكل حاجة محفوظة على الجهاز ده بس — مفيش حساب ومفيش سيرفر.</p>' +
-        '<label for="nameIn">الاسم (اختياري)</label>' +
+        '<p class="hint">اكتب اسمك الحقيقي. الاسم مطلوب عشان تقدمك يتسجل ويظهر للإدارة.</p>' +
+        '<label for="nameIn">الاسم (مطلوب)</label>' +
         '<input id="nameIn" type="text" autocomplete="name" maxlength="24" placeholder="مثال: أحمد">' +
-        '<div class="acts"><button class="btn" id="nameSave" type="button">يلا نبدأ</button>' +
-        '<button class="btn ghost" id="nameSkip" type="button">تخطي</button></div>';
+        '<div class="acts"><button class="btn" id="nameSave" type="button">يلا نبدأ</button></div>' +
+        '<div class="sheet-err" id="nameErr" hidden>اكتب اسمك عشان تكمل</div>';
     } else {
       var rows = store.profiles.map(function (p) {
         return '<div class="pitem' + (p.id === store.active ? " on" : "") + '">' +
@@ -3007,10 +3079,18 @@ const COURSE = {
     var box = $("#sheet");
     var input = $("#nameIn", box);
     function save() {
-      activeProfile().name = (input ? input.value : "").trim().slice(0, 24);
+      var nmv = (input ? input.value : "").trim().slice(0, 24);
+      if (mode === "name" && !nmv) {
+        var er = document.getElementById("nameErr");
+        if (er) er.hidden = false;
+        if (input) input.focus();
+        return;
+      }
+      activeProfile().name = nmv;
       store.seen = true;
       saveStore();
       closeSheet();
+      if (mode === "name") track({ section: "ops", module: "", pct: progressPct(), event: "login" });
       refresh();
     }
     if (input) {
@@ -3325,6 +3405,7 @@ const COURSE = {
     });
     var seg = path.split("/").filter(Boolean);
 
+    if (seg[0] === "admin") { show("admin"); setTab(""); renderAdmin(); window.scrollTo(0, 0); return; }
     if (seg[0] === "sec" && seg[1]) {
       if (seg[1] === "ops") { show("home"); setTab("home"); renderHome(); window.scrollTo(0, 0); return; }
       show("soon"); setTab(""); renderSoon(seg[1]); window.scrollTo(0, 0);
@@ -3427,6 +3508,28 @@ const COURSE = {
 
   window.addEventListener("hashchange", route);
 
+  /* ---------------- tracking (Google Sheet via Apps Script) ---------------- */
+  var TRACK_URL = "https://script.google.com/macros/s/AKfycbwwm-VENnFkjZiJ2BIhkPD9_6eb4PHw7uAXRSvU0iMYuBVlDdEcSHTKBtuhcdg_g1zo/exec";
+  var LS_USER = "sop2s.user.v1";
+
+  function currentUser() { try { return localStorage.getItem(LS_USER) || ""; } catch (e) { return ""; } }
+  function setUser(u) { try { localStorage.setItem(LS_USER, u); } catch (e) {} }
+  function myName() { try { return activeProfile().name || ""; } catch (e) { return ""; } }
+
+  function track(payload) {
+    if (!TRACK_URL) return;
+    payload.username = currentUser();
+    payload.name = myName();
+    try {
+      fetch(TRACK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {}
+  }
+
   /* ---------------- gate ---------------- */
   /* القائمة الوحيدة للأسماء المسموح لها. تتغير من مكان واحد لما يجي شيت الأسماء. */
   var ACCESS = [
@@ -3469,6 +3572,7 @@ const COURSE = {
         return;
       }
       try { localStorage.setItem(LS_AUTH, "1"); } catch (err) {}
+      setUser(u);
       ov.remove();
       document.documentElement.classList.remove("gate-open");
       boot();
