@@ -479,6 +479,9 @@ html[data-theme="dark"] .pitem button{color:#9fb3c8}
     </div>
   </div>
   <button class="icon-btn who" id="whoBtn" aria-label="الملف الشخصي والتقدم" title="تقدمي">؟</button>
+  <button class="icon-btn" id="logoutBtn" aria-label="تسجيل الخروج" title="تسجيل الخروج">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg>
+  </button>
   <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
   </button>
@@ -3592,6 +3595,21 @@ const COURSE = {
     route();
     if (!store.seen) openSheet("name");
   }
+
+  /* ---------------- logout ---------------- */
+  (function wireLogout() {
+    var b = document.getElementById("logoutBtn");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      if (!window.confirm("تسجيل الخروج؟ هتحتاج تدخل باسم المستخدم والباسورد تاني.")) return;
+      try {
+        localStorage.removeItem(LS_AUTH);
+        sessionStorage.removeItem("sop2s.admkey");
+      } catch (e) {}
+      location.hash = "#/";
+      location.reload();
+    });
+  })();
 
   /* ---------------- boot ---------------- */
   if (isAuthed()) boot(); else showGate();
