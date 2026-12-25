@@ -2390,6 +2390,149 @@ const COURSE = {
     }
 ],
 
+  /* ================= قسم رحلة العميل ================= */
+  journey: [
+    {
+        "id": "j1",
+        "no": 1,
+        "sec": "journey",
+        "ar": "دخول العميل للفرع",
+        "en": "Entry",
+        "summary": "أول مرحلة في رحلة العميل: التحية والترحيب بابتسامة، وعرض المساعدة بالسؤال عن اللي بيدور عليه والاستماع له. وبإتمام الخطوتين دول نسبة الشراء بتتحول من 50% لـ 64%.",
+        "plain": [
+            "أول انطباع للعميل بيتكوّن في أول ثانية. المرحلة دي عن لحظة الدخول: تحية بابتسامة، وسؤال حقيقي عن اللي بيدور عليه، وسماع لاحتياجه.",
+            "المحتوى هنا من عرض إدارة الفرع (Customer Journey — Stores Scenario)، مش من الدليل المطبوع، ومفيش فيديو لسه."
+        ],
+        "steps": [
+            "<b>Greeting — التحية:</b> تحية العميل والترحيب بيه وقت دخوله الفرع مع ابتسامة، ودي مرحلة مهمة عشان العميل يحس بالترحيب والراحة وهو داخل الفرع.",
+            "<b>Offer Assistance — عرض المساعدة:</b> عرض المساعدة على العميل عن طريق سؤاله عن المنتجات اللي بيدور عليها، وفتح مناقشة معاه حول اللي بيدور عليه بالتحديد، والاستماع له أكتر لفهم احتياجه.",
+            "<b>النتيجة:</b> وبمجرد النجاح في الخطوتين دول، نسبة الشراء للعميل من وقت دخوله المحل بتتحول من <b>50%</b> لـ <b>64%</b>."
+        ],
+        "rules": [
+            "التحية بابتسامة وقت الدخول.",
+            "سؤال مباشر عن اللي بيدور عليه، وسماع لاحتياجه.",
+            "النتيجة: نسبة الشراء من 50% لـ 64%."
+        ]
+    },
+    {
+        "id": "j2",
+        "no": 2,
+        "sec": "journey",
+        "ar": "الاطلاع على المنتجات",
+        "en": "Browsing",
+        "summary": "المرحلة التانية: أسئلة مفتوحة لفهم الاحتياج، وعرض قطع فيها المقاس المطلوب، وتشجيع العميل على التجربة — عندها تكون وصلت 80% من الشراء، وأنسب وقت لزيادة عدد القطع والـ UPT.",
+        "plain": [
+            "المرحلة دي بتفتح فيها مناقشة حقيقية مع العميل: أسئلة مفتوحة، عرض قطع فيها مقاسه، وتشجيع على التجربة.",
+            "المحتوى من عرض إدارة الفرع، ومفيش فيديو لسه."
+        ],
+        "steps": [
+            "<b>Ask Open Questions to Identify Customer Needs:</b> فتح المناقشة مع العميل عن طريق أسئلة مفتوحة، يعني إجابتها مش (بنعم أو لا). مثال: «ما العمر الذي تبحث عنه؟» أو «هل تبحث عن لون معين؟» أسئلة بالشكل ده لتفتح مناقشة وتفهم احتياجه أكتر.",
+            "<b>Suggest Items Match The Customer Needs:</b> عرض قطع على العميل تلبي احتياجه اللي عرفناه من الأسئلة والمناقشة، مع الأخذ في الاعتبار إن اللي بيتعرض يكون فيه المقاس اللي بيدور عليه، وعدم اختيار موديلات ملهاش مقاسات.",
+            "<b>Encourage Customer To Try on:</b> تشجيع العميل على تجربة المنتج وقياسه لحصوله على تجربة أفضل. وبالوصول للنقطة دي تكون وصلت لنسبة <b>80%</b> من شراء العميل للمنتج، وكمان ده أنسب وقت تعرض على العميل يجرب منتجات تانية ويزود عدد القطع، وبكده نعلي نسبة الـ <b>UPT</b> في الفواتير."
+        ],
+        "rules": [
+            "أسئلة مفتوحة، مش إجابتها بنعم أو لا.",
+            "القطع المعروضة يكون فيها المقاس المطلوب.",
+            "مفيش موديلات بدون مقاسات.",
+            "التجربة بتوصل لنسبة 80%، وهي أنسب وقت لزيادة القطع والـ UPT."
+        ]
+    },
+    {
+        "id": "j3",
+        "no": 3,
+        "sec": "journey",
+        "ar": "قياس العميل للمنتج",
+        "en": "Try On",
+        "summary": "مرحلة القياس: مجاملة الاختيار والسؤال عن الرضا («جس النبض»)، وعرض قطع تكميلية تتناسب مع اللي اختاره، وإغلاق البيع للكاشير — عندها تكون وصلت 88%.",
+        "plain": [
+            "المرحلة دي بتبدأ بعد ما العميل يدخل غرفة القياس: مجاملة ذوقه، وسؤال عن رضاه، وعرض قطعة تكميلية، وبعدها إغلاق البيع للكاشير.",
+            "المحتوى من عرض إدارة الفرع، ومفيش فيديو لسه."
+        ],
+        "steps": [
+            "<b>Complement The Customer’s Selection and ask for the satisfaction:</b> مجاملة العميل على اختياراته وذوقه في القطع اللي اختارها، مع السؤال عن مدى رضاه عنها لتحديد أكتر ماذا يريد ويناسبه، ويمكن تسميتها مرحلة «جس النبض». ومن المراحل دي يمكن العمل على تعليه الـ <b>ATV</b> في الفاتورة للوصول لأفضل نتيجة ممكنة.",
+            "<b>Offer Complementary Accessories:</b> عرض قطع تكميلية على العميل تتناسب مع اللي اختاره، مثل لما العميل يختار بيجامات، يمكن عرض شبشب يتناسب مع ألوان البيجامات اللي اختارها.",
+            "<b>Close The Sale:</b> إغلاق البيع مع العميل والتأكيد على القطع المختارة للذهاب بها للكاشير، وبكده نكون وصلنا لنسبة <b>88%</b> من شراء العميل للمنتجات."
+        ],
+        "rules": [
+            "مجاملة الاختيار + سؤال عن الرضا (جس النبض).",
+            "عرض قطعة تكميلية تتناسب مع اللي اختاره.",
+            "إغلاق البيع للكاشير = 88%."
+        ]
+    },
+    {
+        "id": "j4",
+        "no": 4,
+        "sec": "journey",
+        "ar": "الدفع على الكاشير",
+        "en": "Cash Out",
+        "summary": "مرحلة الكاشير: تحية تانية لو الكاشير شخص تاني، تأكيد القطع، عرض إكسسوارات زي الشرابات والفوط، تشجيع على الاستبيان لخصم المرة الجاية، وشكر العميل بسبب للرجوع.",
+        "plain": [
+            "المرحلة دي على الكاشير: تحية، تأكيد القطع، عرض إكسسوارات، تشجيع على الاستبيان، وشكر العميل بسبب يرجّعه تاني.",
+            "المحتوى من عرض إدارة الفرع، ومفيش فيديو لسه."
+        ],
+        "steps": [
+            "<b>Greeting:</b> تحية العميل والابتسام له عند وصوله للكاشير، إذا كان الكاشير شخص تاني غير البائع اللي معاه.",
+            "<b>Confirm The Customer Items:</b> تأكيد القطع مع العميل.",
+            "<b>Offer Accessories:</b> عرض الإكسسوارات على العميل زي الشرابات أو الفوط أو قطع تكميلية إذا ما أخدش منها، وبكده نعلي نسبة الـ <b>UPT</b> في الفاتورة.",
+            "<b>Encourage Customer to do the Survey:</b> تشجيع العميل على عمل الاستبيان عن الفرع لمعرفة رأيه، وكمان لحصوله على خصم في المرة الجاية.",
+            "<b>Thank the customer for Shopping at our stores and give them a reason to come back:</b> شكر العميل على الشراء من فروعنا، وإعطاؤه سبب للزيارة مرة تانية، زي عمل الاستبيان للحصول على خصم عند الشراء في المرة الجاية، أو متابعة الكوليكشن الجديد، أو زيارة الفرع في فترة الخصومات اللي جاية."
+        ],
+        "pending": "السلايد بتاعة Cash Out فيها تحت «Confirm The Customer Items» نفس سطر مثال البيجامات والشبشب اللي في Try On — واضح إنه اتكرر بالغلط. الخطوة اتسجلت هنا بمعناها (تأكيد القطع مع العميل)، ومحتاجة تأكيد الإدارة إن السطر ده مش مقصود في المرحلة دي.",
+        "rules": [
+            "تحية تانية لو الكاشير شخص مختلف عن البائع.",
+            "تأكيد القطع قبل الدفع.",
+            "عرض إكسسوارات (شرابات، فوط، قطع تكميلية) لزيادة الـ UPT.",
+            "تشجيع الاستبيان = خصم المرة الجاية.",
+            "شكر العميل + سبب للرجوع."
+        ]
+    },
+    {
+        "id": "j5",
+        "no": 5,
+        "sec": "journey",
+        "ar": "خروج العميل بدون الشراء",
+        "en": "Walk Out",
+        "summary": "العميل اللي قرر يمشي من غير شراء: السببين اللي العرض بيذكرهم، إيقافه قبل الخروج، الاعتذار، السؤال عن منتج أو مقاس، عرض المساعدة من جديد، وبدء الرحلة تاني.",
+        "plain": [
+            "المرحلة دي مش نهاية الرحلة، دي فرصة تانية: توقف العميل قبل ما يخرج، تعتذر، وتسأله هو بيدور على إيه، وتبدأ معاه من جديد.",
+            "المحتوى من عرض إدارة الفرع، ومفيش فيديو لسه."
+        ],
+        "steps": [
+            "<b>Stop the Exiting Customers:</b> في المرحلة دي العميل بيقرر يغادر الفرع، وليها أسباب: لم يجد حد يساعده بسبب انشغال الموظفين بخدمة عملاء تانيين، أو ما قدرش يوصل للي بيدور عليه. وفي الحالة دي نوقف العميل قبل خروجه من المحل، ونعتذر له عن عدم تقديم الخدمة، ونسأله إذا كان بيدور على منتج أو مقاس.",
+            "<b>Offer Help:</b> عرض المساعدة عليه من جديد وفتح مجال المناقشة من جديد.",
+            "<b>Began Customer Journey:</b> نجعله يخوض التجربة مرة تانية بنفس الخطوات المذكورة سابقًا."
+        ],
+        "rules": [
+            "السببين: مفيش حد ساعده، أو ما وصلش للي بيدور عليه.",
+            "إيقاف العميل قبل الخروج + اعتذار.",
+            "سؤال: منتج ولا مقاس؟",
+            "عرض المساعدة من جديد وبدء الرحلة تاني."
+        ]
+    },
+    {
+        "id": "j6",
+        "no": 6,
+        "sec": "journey",
+        "ar": "الأدوار الثمانية في التجزئة",
+        "en": "Retail 8 Key Roles",
+        "summary": "تقسيم العرض للأدوار: جانب الخدمة (Sales Team وSales Team Leader بمهامهم)، وجانب التاسكات (Recovery، Break Down، Pricing، Display، Training، Coaching).",
+        "plain": [
+            "العرض بيقسم شغل التجزئة لجانبين: خدمة وتاسكات. جانب الخدمة فيه دورين، وجانب التاسكات فيه ستة، والمجموع ثمانية أدوار.",
+            "المحتوى من عرض إدارة الفرع، ومفيش فيديو لسه."
+        ],
+        "steps": [
+            "<b>Service — Sales (Team):</b> Customer Journey.",
+            "<b>Service — Sales (Team Leader):</b> يتأكد إن كل العملاء بياخدوا خدمة، ويعرف عدد العملاء اللي على أرضية البيع، ويتنقل بين الخدمة والتاسكات.",
+            "<b>Tasks:</b> Recovery (Closing + Replenish)، Break Down (Receiving &amp; Unpacking)، Pricing، Display، Training، Coaching."
+        ],
+        "rules": [
+            "جانب الخدمة: Sales (Team) وSales (Team Leader).",
+            "Team Leader: كل عميل ياخد خدمة، معرفة عدد العملاء على الأرضية، والتنقل بين الخدمة والتاسكات.",
+            "جانب التاسكات: Recovery، Break Down، Pricing، Display، Training، Coaching."
+        ]
+    }
+],
+
   /* ================= بنك الأسئلة ================= */
   questions: [
     { id: "q1",  m: "m1",  q: "الفرع بيفتح الساعة 10:00 — أول سيشين تتفتح إمتى؟", a: "قاعدة الدليل المطبوعة (صفحة 3، بند 12): فتح أول سيشين بحد أقصى 15 دقيقة قبل مواعيد التداول. وبعدها مثال تشغيلي من الفرع، مش نص الدليل: لو الفرع بيفتح 10:00، تفتح أول سيشين قبل 9:45." },
@@ -2503,19 +2646,25 @@ const COURSE = {
 
   var MODS = COURSE.modules;
   var CMODS = COURSE.cashier || [];
-  var ALL_MODS = MODS.concat(CMODS);
+  var JMODS = COURSE.journey || [];
+  var ALL_MODS = MODS.concat(CMODS).concat(JMODS);
   var QS = COURSE.questions;
   var SECS = COURSE.sections;
   var byId = {}, secById = {}, qById = {};
   ALL_MODS.forEach(function (m) { byId[m.id] = m; });
   SECS.forEach(function (s) { secById[s.id] = s; });
   QS.forEach(function (q) { qById[q.id] = q; });
-  var MOD_INDEX = {}, C_INDEX = {};
-  MODS.forEach(function (m, i) { MOD_INDEX[m.id] = i; });
-  CMODS.forEach(function (m, i) { C_INDEX[m.id] = i; });
+  var SEC_MODS = { ops: MODS, cashier: CMODS, journey: JMODS };
+  var MOD_INDEX = {};
+  ALL_MODS.forEach(function (m, i) { MOD_INDEX[m.id] = i; });
+  var SEC_INDEX = {};
+  Object.keys(SEC_MODS).forEach(function (k) {
+    SEC_INDEX[k] = {};
+    SEC_MODS[k].forEach(function (m, i) { SEC_INDEX[k][m.id] = i; });
+  });
 
   /* قائمة وحدات القسم، ونسبة تقدمه */
-  function modListFor(secId) { return secId === "cashier" ? CMODS : MODS; }
+  function modListFor(secId) { return SEC_MODS[secId] || []; }
   function pctFor(secId) {
     var l = modListFor(secId);
     if (!l.length) return 0;
@@ -2834,13 +2983,13 @@ const COURSE = {
     { id: "sahla", ar: "Sahla", en: "", ready: false },
     { id: "allin", ar: "Allin", en: "", ready: false },
     { id: "visits", ar: "2s visits", en: "", ready: false },
-    { id: "cashier", ar: "Cashier", en: "خطوات البيع والاستبدال", ready: true },
+    { id: "cashier", ar: "Cashier", en: "خطوات البيع والاستبدال", desc: "خطوات البيع والاستبدال والاسترجاع. المحتوى من إدارة الفرع، والفيديوهات هتتضاف لما توصل.", ready: true },
     { id: "kpis", ar: "KPIs", en: "", ready: false },
-    { id: "journey", ar: "Customer journey", en: "", ready: false }
+    { id: "journey", ar: "Customer journey", en: "رحلة العميل", desc: "مراحل رحلة العميل من الدخول لحد الخروج، والأدوار الثمانية في التجزئة. المحتوى من إدارة الفرع.", ready: true }
   ];
   function topSecById(id) { for (var i = 0; i < TOP_SECTIONS.length; i++) if (TOP_SECTIONS[i].id === id) return TOP_SECTIONS[i]; return null; }
-  function secPct(id) { return (id === "ops" || id === "cashier") ? pctFor(id) : 0; }
-  function secMods(id) { return (id === "ops" || id === "cashier") ? modListFor(id).length : 0; }
+  function secPct(id) { return modListFor(id).length ? pctFor(id) : 0; }
+  function secMods(id) { return modListFor(id).length; }
 
   function renderSections() {
     var html = TOP_SECTIONS.map(function (sc) {
@@ -2939,14 +3088,16 @@ const COURSE = {
     document.body.appendChild(sc);
   }
 
-  function renderCashierHome() {
+  function renderSecHome(secId) {
+    var sc = topSecById(secId) || { ar: "", en: "" };
+    var list = modListFor(secId);
     var html = "";
     html += '<div class="backrow"><a href="#/">كل الأقسام</a></div>';
-    html += '<div class="hero hero-sec"><div class="eyebrow">2S HOME WEAR · CASHIER</div><h1>الكاشير</h1>' +
-      '<p>خطوات البيع والاستبدال والاسترجاع. المحتوى من إدارة الفرع، والفيديوهات هتتضاف لما توصل.</p></div>';
-    html += '<div class="mod-list">' + CMODS.map(modCard).join("") + "</div>";
+    html += '<div class="hero hero-sec"><div class="eyebrow">2S HOME WEAR · ' + esc((sc.ar || "").toUpperCase()) + "</div>" +
+      "<h1>" + esc(sc.ar) + "</h1><p>" + esc(sc.desc || "محتوى القسم من إدارة الفرع.") + "</p></div>";
+    html += '<div class="mod-list">' + list.map(modCard).join("") + "</div>";
     $("#homeList").innerHTML = html;
-    var sm = $("#statMods"); if (sm) sm.textContent = CMODS.length;
+    var sm = $("#statMods"); if (sm) sm.textContent = list.length;
     var sv = $("#statVids"); if (sv) sv.textContent = "0";
     var sq = $("#statQs"); if (sq) sq.textContent = "0";
     renderProgress();
@@ -3304,15 +3455,15 @@ const COURSE = {
   function renderModule(id, focusQ) {
     var m = byId[id];
     if (!m) { location.hash = "#/"; return; }
-    var s = secById[m.sec] || { no: "", ar: (m.sec === "cashier" ? "الكاشير" : ""), en: (m.sec === "cashier" ? "Cashier" : "") };
-    var list = modListFor(m.sec), index = (m.sec === "cashier" ? C_INDEX : MOD_INDEX);
+    var s = secById[m.sec] || (function () { var t = topSecById(m.sec); return t ? { no: "", ar: t.ar, en: t.en } : { no: "", ar: "", en: "" }; })();
+    var list = modListFor(m.sec), index = (SEC_INDEX[m.sec] || {});
     var idx = index[id];
     var prev = list[idx - 1], next = list[idx + 1];
     var modQs = QS.filter(function (q) { return q.m === id; });
 
     var html = "";
     html += '<div class="mod-head">';
-    html += '<div class="backrow"><a href="#/sec/' + (m.sec === "cashier" ? "cashier" : "ops") + '">كل الوحدات</a><a href="#/">كل الأقسام</a></div>';
+    html += '<div class="backrow"><a href="#/sec/' + (m.sec || "ops") + '">كل الوحدات</a><a href="#/">كل الأقسام</a></div>';
     html += '<div class="kicker"><span>' + esc(s.no + ") " + (s.ar || "")) + '</span><span class="dot"></span><span>' + esc(s.en || "") + "</span></div>";
     html += "<h1>" + esc(m.ar) + "</h1><div class=\"en\">" + esc(m.en) + "</div>";
     html += '<div class="tags">';
@@ -3530,7 +3681,7 @@ const COURSE = {
     if (seg[0] === "admin") { show("admin"); setTab(""); renderAdmin(); window.scrollTo(0, 0); return; }
     if (seg[0] === "sec" && seg[1]) {
       if (seg[1] === "ops") { show("home"); setTab("home"); renderHome(); window.scrollTo(0, 0); return; }
-      if (seg[1] === "cashier") { show("home"); setTab("home"); renderCashierHome(); window.scrollTo(0, 0); return; }
+      if (modListFor(seg[1]).length) { show("home"); setTab("home"); renderSecHome(seg[1]); window.scrollTo(0, 0); return; }
       show("soon"); setTab(""); renderSoon(seg[1]); window.scrollTo(0, 0);
       return;
     }
