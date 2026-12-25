@@ -307,6 +307,19 @@ html.gate-open{overflow:hidden}
 #authGate input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--line,#d7dee7);border-radius:10px;font-family:inherit;font-size:16px;text-align:left;direction:ltr}
 #authGate input:focus{outline:none;border-color:var(--navy,#0b2440)}
 #authGate .gate-err{color:#b42318;background:#fdecea;border:1px solid #f5c2c0;border-radius:9px;padding:8px;font-size:13px;font-weight:700;margin:0 0 12px}
+.seccard{display:flex;align-items:center;gap:12px;background:var(--card,#fff);border:1px solid var(--line,#e3e8ee);border-radius:16px;padding:16px 16px;margin:0 0 12px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(11,36,64,.05)}
+.seccard .sec-main{flex:1;min-width:0}
+.seccard .sec-t{font-weight:800;font-size:16px}
+.seccard .sec-e{font-size:12px;color:var(--muted,#5a6b7d);letter-spacing:.04em;margin-top:2px}
+.seccard .sec-meta{font-size:12.5px;color:var(--muted,#5a6b7d);margin-top:6px}
+.seccard .sec-pct{font-weight:900;font-size:18px;color:var(--navy,#0b2440)}
+.seccard .sec-bar{width:64px;height:6px;border-radius:99px;background:var(--line,#e3e8ee);overflow:hidden}
+.seccard .sec-bar span{display:block;height:100%;background:#e8a33d}
+.seccard.soon{opacity:.75}
+.seccard .sec-soon{font-size:12px;font-weight:800;color:#8a5a06;background:#fde9c2;border-radius:99px;padding:4px 10px}
+.hero-sec h1{font-size:24px}
+.backrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.backrow a{font-size:13px;font-weight:700;color:var(--navy,#0b2440);text-decoration:none;background:var(--card,#fff);border:1px solid var(--line,#e3e8ee);border-radius:99px;padding:7px 12px}
 #authGate .btn{width:100%;padding:12px;border:0;border-radius:11px;background:var(--navy,#0b2440);color:#fff;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .stepbar{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--ink);margin:18px 2px 8px}
 .stepno{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;flex:0 0 auto;margin-inline-end:6px}
@@ -465,7 +478,18 @@ html[data-theme="dark"] .pitem button{color:#9fb3c8}
 
 <main>
   <!-- ================= HOME ================= -->
-  <section id="view-home" class="view active">
+  <section id="view-sections" class="view">
+    <div class="hero hero-sec">
+      <div class="eyebrow">2S HOME WEAR · TRAINING</div>
+      <h1>أقسام التدريب</h1>
+      <p>اختار القسم اللي عايز تتدرب عليه. كل قسم ليه محتواه وتقدمه لوحده.</p>
+    </div>
+    <div id="sectionList"></div>
+  </section>
+
+  <section id="view-soon" class="view"></section>
+
+  <section id="view-home" class="view">
     <div class="hero">
       <div class="eyebrow">2S HOME WEAR · STANDARD OPERATING PROCEDURES</div>
       <h1>كل الـ SOP في مكان واحد.<br>اقرأ، شوف، واسأل.</h1>
@@ -2710,6 +2734,45 @@ const COURSE = {
       "</div>";
   }
 
+  /* ---------------- sections ---------------- */
+  var TOP_SECTIONS = [
+    { id: "ops", ar: "العمليات والأوديت", en: "Operations & Audit", ready: true },
+    { id: "bi", ar: "البيانات والتقارير", en: "BI", ready: false },
+    { id: "visual", ar: "الفجوال ميرشندازينج", en: "Visual", ready: false },
+    { id: "system", ar: "الأنظمة", en: "System", ready: false }
+  ];
+  function topSecById(id) { for (var i = 0; i < TOP_SECTIONS.length; i++) if (TOP_SECTIONS[i].id === id) return TOP_SECTIONS[i]; return null; }
+  function secPct(id) { return id === "ops" ? progressPct() : 0; }
+  function secMods(id) { return id === "ops" ? MODS.length : 0; }
+
+  function renderSections() {
+    var html = TOP_SECTIONS.map(function (sc) {
+      var pct = secPct(sc.id), n = secMods(sc.id);
+      return '<a class="seccard' + (sc.ready ? "" : " soon") + '" href="#/sec/' + sc.id + '">' +
+        '<div class="sec-main">' +
+          '<div class="sec-t">' + esc(sc.ar) + "</div>" +
+          '<div class="sec-e">' + esc(sc.en) + "</div>" +
+          '<div class="sec-meta">' + (sc.ready ? (n + " وحدة · " + pct + "% مكتمل") : "قريبًا") + "</div>" +
+        "</div>" +
+        (sc.ready
+          ? '<div class="sec-pct">' + pct + "%</div><div class=\"sec-bar\"><span style=\"width:" + pct + '%"></span></div>'
+          : '<div class="sec-soon">قريبًا</div>') +
+        "</a>";
+    }).join("");
+    $("#sectionList").innerHTML = html;
+  }
+
+  function renderSoon(id) {
+    var sc = topSecById(id) || { ar: "قسم", en: "" };
+    $("#view-soon").innerHTML =
+      '<div class="backrow"><a href="#/">كل الأقسام</a></div>' +
+      '<div class="mod-head"><div class="kicker"><span>' + esc(sc.en) + "</span></div>" +
+      "<h1>" + esc(sc.ar) + "</h1>" +
+      '<div class="tags"><span class="chip">قريبًا</span></div></div>' +
+      '<div class="card"><h3><span class="ic">' + IC.info + "</span>القسم ده لسه بيتجهز</h3>" +
+      "<p>محتوى القسم ده هيضاف هنا أول ما يوصل، وبنفس الشكل: فيديو وشرح واختبار وتقدم لوحده.</p></div>";
+  }
+
   function renderHome() {
     var html = "";
     SECS.forEach(function (s) {
@@ -3050,7 +3113,7 @@ const COURSE = {
 
     var html = "";
     html += '<div class="mod-head">';
-    html += '<a class="back" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg> كل الوحدات</a>';
+    html += '<div class="backrow"><a href="#/sec/ops">كل الوحدات</a><a href="#/">كل الأقسام</a></div>';
     html += '<div class="kicker"><span>' + esc(s.no + ") " + (s.ar || "")) + '</span><span class="dot"></span><span>' + esc(s.en || "") + "</span></div>";
     html += "<h1>" + esc(m.ar) + "</h1><div class=\"en\">" + esc(m.en) + "</div>";
     html += '<div class="tags">';
@@ -3262,6 +3325,11 @@ const COURSE = {
     });
     var seg = path.split("/").filter(Boolean);
 
+    if (seg[0] === "sec" && seg[1]) {
+      if (seg[1] === "ops") { show("home"); setTab("home"); renderHome(); window.scrollTo(0, 0); return; }
+      show("soon"); setTab(""); renderSoon(seg[1]); window.scrollTo(0, 0);
+      return;
+    }
     if (seg[0] === "module" && seg[1]) {
       show("module"); setTab("");
       renderModule(seg[1], params.q);
@@ -3287,8 +3355,8 @@ const COURSE = {
       }
       return;
     }
-    show("home"); setTab("home");
-    renderHome();
+    show("sections"); setTab("home");
+    renderSections();
     window.scrollTo(0, 0);
   }
 
