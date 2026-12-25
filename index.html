@@ -2328,6 +2328,68 @@ const COURSE = {
 
   ],
 
+  /* ================= قسم الكاشير ================= */
+  cashier: [
+    {
+        "id": "c1",
+        "no": 1,
+        "sec": "cashier",
+        "ar": "خطوات البيع",
+        "en": "Sale Process",
+        "summary": "خطوات البيع من لحظة ترحيب العميل لحد ختام الخدمة: العدّ والـ Scan، تجهيز الشنط، البيع الإضافي، تأكيد الفاتورة، استلام الدفع فيزا أو كاش، سياسة الاستبدال والاسترجاع، والرسالة الموحدة في الآخر.",
+        "plain": [
+            "الوحدة دي بتغطي عملية البيع كاملة من أول ترحيب لحد ما العميل يمشي. المحتوى هنا من إدارة الفرع، مش من الدليل المطبوع، ومفيش فيه فيديو لسه.",
+            "الترتيب مهم: ترحيب، عدّ وScan، تجهيز الشنط، بيع إضافي، تأكيد الفاتورة، استلام الدفع، شرح سياسة الاستبدال، وبعدها الختام بالرسالة الموحدة."
+        ],
+        "steps": [
+            "<b>1- الترحيب بالعميل:</b> الترحيب بابتسامة وحسن استقبال، والتأكد من تقديم خدمة سريعة واحترافية.",
+            "<b>2- مراجعة الأصناف:</b> عدّ جميع القطع مع العميل، وعمل Scan لجميع القطع باستخدام RFID، والتأكد إن كل قطعة اتقرت بالكود الصح، وإعادة عدّ القطع ومطابقتها مع العدد اللي على السيستم.",
+            "<b>3- تجهيز المشتريات:</b> وضع القطع جوه الشنط بشكل منظم ومناسب للعدد، والمحافظة على شكل المنتج وتجربة العميل.",
+            "<b>4- البيع الإضافي (Add-on Sale):</b> عرض الشرابات وBody Splash على العميل، وتشجيع العميل على تجربة الـ Body Splash حتى لو مش ناوي يشتري.",
+            "<b>5- تأكيد الفاتورة:</b> تأكيد عدد القطع مع العميل، وتأكيد إجمالي قيمة الفاتورة قبل الدفع، ومراجعة إن للعميل نقاط وسؤاله إذا كان عايز يستخدمها.",
+            "<b>6- استلام المدفوعات — فيزا:</b> التأكد من قيمة العملية قبل السحب، واختيار نفس نوع الفيزا على السيستم، ومراجعة نجاح العملية قبل إتمام البيع.",
+            "<b>6- استلام المدفوعات — نقدي:</b> عدّ المبلغ المستلم بدقة، وإبلاغ العميل بالمبلغ اللي دفعه، وإبلاغه بقيمة المتبقي، وتسجيل المبلغ الفعلي المدفوع على السيستم.",
+            "<b>7- سياسة الاستبدال والاسترجاع:</b> الاحتفاظ برسيد الفيزا، والمنتجات الداخلية والإكسسوارات مبيتستبدلش ومبتترجعش، والشرابات والسليبر ينفع التعامل معاها لو بحالتها الأصلية، والبلومايد والمايوه والكاش واللانجيري مبيتستبدلوش ومبيترجعوش نهائي، وفي الحالات الاستثنائية الرجوع للمسؤول واعتماد قراره.",
+            "<b>8- ختام الخدمة:</b> شكر العميل وإبلاغه بالرسالة الموحدة: «الفاتورة هتوصل لحضرتك في رسالة، وهيكون معاها تقييم للخدمة. نتمنى حضرتك تعمل التقييم وتشاركنا رأيك.»"
+        ],
+        "rules": [
+            "العدّ والـ Scan بـ RFID قبل تأكيد الفاتورة، ومطابقة العدد مع السيستم.",
+            "البيع الإضافي: الشرابات وBody Splash، والتجربة بتتعرض حتى من غير شراء.",
+            "الفيزا: نفس نوع الفيزا على السيستم، ومراجعة نجاح العملية قبل إتمام البيع.",
+            "الكاش: عدّ المبلغ، وإبلاغ العميل بالمبلغ وبالمتبقي، وتسجيل المبلغ الفعلي على السيستم.",
+            "الاستثناءات في الاستبدال والاسترجاع بترجع للمسؤول واعتماده."
+        ]
+    },
+    {
+        "id": "c2",
+        "no": 2,
+        "sec": "cashier",
+        "ar": "الاستبدال والاسترجاع",
+        "en": "Exchange & Refund — Cashier",
+        "summary": "إجراء الاستبدال والاسترجاع من ناحية الكاشير: استقبال العميل، فحص وعدّ القطع، الفاتورة والـ Scan بالـ RFID، بصمة أو اعتماد مسؤول الشفت، وقواعد الاسترجاع حسب وسيلة الدفع.",
+        "plain": [
+            "الوحدة دي إجراء الكاشير في الاستبدال والاسترجاع، من إدارة الفرع، ومكمّلة لوحدة خطوات البيع. مفيش فيها فيديو لسه.",
+            "أهم قاعدة: الاسترجاع بيرجع بنفس وسيلة الدفع، ومفيش تحويل بين الوسائل، وأنظمة التقسيط ملهاش استرجاع."
+        ],
+        "steps": [
+            "<b>1- استقبال العميل:</b> الترحيب والاستماع لطلبه، وعرض إمكانية الاستبدال بمنتجات تانية قبل بدء إجراءات الاسترجاع.",
+            "<b>2- مراجعة الأصناف:</b> فحص حالة القطع بدقة، وعدّ القطع قدام العميل، وتأكيد العدد معاه قبل بدء العملية.",
+            "<b>3- تنفيذ العملية:</b> فتح الفاتورة الأصلية، وعمل Scan لجميع القطع باستخدام RFID، وطلب بصمة أو اعتماد مسؤول الشفت.",
+            "<b>4- مراجعة مسؤول الشفت:</b> عدد القطع، والأكواد، وحالة المنتجات، ومطابقة الفعلي مع المسجل على السيستم.",
+            "<b>5- تنفيذ الاسترجاع — قواعد أساسية:</b> اللي دفع فيزا يسترجع على فيزا بس، واللي دفع كاش يسترجع كاش بس، والتحويل بين وسائل الدفع ممنوع، وكل أنظمة التقسيط ممنوع لها الاسترجاع.",
+            "<b>الاستبدال:</b> Scan للقطع الجديدة بالـ RFID واستكمال عملية البيع طبقًا لخطوات البيع العادية.",
+            "<b>الاسترجاع بالفيزا:</b> تسليم العميل نسخة من رسيد استرجاع الفيزا والتأكد إنه استلمها قبل ما يمشي."
+        ],
+        "rules": [
+            "الاسترجاع بنفس وسيلة الدفع، وممنوع التحويل بين الوسائل.",
+            "أنظمة التقسيط ممنوع لها الاسترجاع.",
+            "الـ Scan بالـ RFID للقطع، وبصمة أو اعتماد مسؤول الشفت.",
+            "مطابقة الفعلي مع المسجل على السيستم قبل تنفيذ الاسترجاع.",
+            "رسيد استرجاع الفيزا يتسلم للعميل قبل مغادرته."
+        ]
+    }
+],
+
   /* ================= بنك الأسئلة ================= */
   questions: [
     { id: "q1",  m: "m1",  q: "الفرع بيفتح الساعة 10:00 — أول سيشين تتفتح إمتى؟", a: "قاعدة الدليل المطبوعة (صفحة 3، بند 12): فتح أول سيشين بحد أقصى 15 دقيقة قبل مواعيد التداول. وبعدها مثال تشغيلي من الفرع، مش نص الدليل: لو الفرع بيفتح 10:00، تفتح أول سيشين قبل 9:45." },
@@ -2440,14 +2502,27 @@ const COURSE = {
   "use strict";
 
   var MODS = COURSE.modules;
+  var CMODS = COURSE.cashier || [];
+  var ALL_MODS = MODS.concat(CMODS);
   var QS = COURSE.questions;
   var SECS = COURSE.sections;
   var byId = {}, secById = {}, qById = {};
-  MODS.forEach(function (m) { byId[m.id] = m; });
+  ALL_MODS.forEach(function (m) { byId[m.id] = m; });
   SECS.forEach(function (s) { secById[s.id] = s; });
   QS.forEach(function (q) { qById[q.id] = q; });
-  var MOD_INDEX = {};
+  var MOD_INDEX = {}, C_INDEX = {};
   MODS.forEach(function (m, i) { MOD_INDEX[m.id] = i; });
+  CMODS.forEach(function (m, i) { C_INDEX[m.id] = i; });
+
+  /* قائمة وحدات القسم، ونسبة تقدمه */
+  function modListFor(secId) { return secId === "cashier" ? CMODS : MODS; }
+  function pctFor(secId) {
+    var l = modListFor(secId);
+    if (!l.length) return 0;
+    var d = (store && store.prog && store.prog[store.active]) ? (store.prog[store.active].done || []) : [];
+    var n = l.filter(function (m) { return d.indexOf(m.id) > -1; }).length;
+    return Math.round((n / l.length) * 100);
+  }
 
   var LS_THEME = "sop2s.theme.v1";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -2759,13 +2834,13 @@ const COURSE = {
     { id: "sahla", ar: "Sahla", en: "", ready: false },
     { id: "allin", ar: "Allin", en: "", ready: false },
     { id: "visits", ar: "2s visits", en: "", ready: false },
-    { id: "cashier", ar: "Cashier", en: "", ready: false },
+    { id: "cashier", ar: "Cashier", en: "خطوات البيع والاستبدال", ready: true },
     { id: "kpis", ar: "KPIs", en: "", ready: false },
     { id: "journey", ar: "Customer journey", en: "", ready: false }
   ];
   function topSecById(id) { for (var i = 0; i < TOP_SECTIONS.length; i++) if (TOP_SECTIONS[i].id === id) return TOP_SECTIONS[i]; return null; }
-  function secPct(id) { return id === "ops" ? progressPct() : 0; }
-  function secMods(id) { return id === "ops" ? MODS.length : 0; }
+  function secPct(id) { return (id === "ops" || id === "cashier") ? pctFor(id) : 0; }
+  function secMods(id) { return (id === "ops" || id === "cashier") ? modListFor(id).length : 0; }
 
   function renderSections() {
     var html = TOP_SECTIONS.map(function (sc) {
@@ -2862,6 +2937,20 @@ const COURSE = {
     sc.src = TRACK_URL + "?key=" + encodeURIComponent(key) + "&callback=" + cb;
     sc.onerror = function () { if (!done) { body.innerHTML = '<div class="card"><p>مش قادر أوصل للسيرفر.</p></div>'; delete window[cb]; } };
     document.body.appendChild(sc);
+  }
+
+  function renderCashierHome() {
+    var html = "";
+    html += '<div class="backrow"><a href="#/">كل الأقسام</a></div>';
+    html += '<div class="hero hero-sec"><div class="eyebrow">2S HOME WEAR · CASHIER</div><h1>الكاشير</h1>' +
+      '<p>خطوات البيع والاستبدال والاسترجاع. المحتوى من إدارة الفرع، والفيديوهات هتتضاف لما توصل.</p></div>';
+    html += '<div class="mod-list">' + CMODS.map(modCard).join("") + "</div>";
+    $("#homeList").innerHTML = html;
+    var sm = $("#statMods"); if (sm) sm.textContent = CMODS.length;
+    var sv = $("#statVids"); if (sv) sv.textContent = "0";
+    var sq = $("#statQs"); if (sq) sq.textContent = "0";
+    renderProgress();
+    syncDoneUI();
   }
 
   function renderHome() {
@@ -2980,7 +3069,7 @@ const COURSE = {
     var passed = STRICT_PASS ? (st.score >= need) : true;
     setQuizRes(m.id, { score: st.score, total: m.quiz.length, passed: passed, ts: Date.now() });
     if (passed) setDoneFlag(m.id, true);
-    if (passed) track({ section: "ops", module: m.ar, pct: progressPct(), event: "progress" });
+    if (passed) track({ section: m.sec || "ops", module: m.ar, pct: pctFor(m.sec || "ops"), event: "progress" });
     resEl.className = "quiz-result show " + (passed ? "pass" : "fail");
     resEl.innerHTML = (passed
       ? (STRICT_PASS
@@ -3215,14 +3304,15 @@ const COURSE = {
   function renderModule(id, focusQ) {
     var m = byId[id];
     if (!m) { location.hash = "#/"; return; }
-    var s = secById[m.sec] || {};
-    var idx = MOD_INDEX[id];
-    var prev = MODS[idx - 1], next = MODS[idx + 1];
+    var s = secById[m.sec] || { no: "", ar: (m.sec === "cashier" ? "الكاشير" : ""), en: (m.sec === "cashier" ? "Cashier" : "") };
+    var list = modListFor(m.sec), index = (m.sec === "cashier" ? C_INDEX : MOD_INDEX);
+    var idx = index[id];
+    var prev = list[idx - 1], next = list[idx + 1];
     var modQs = QS.filter(function (q) { return q.m === id; });
 
     var html = "";
     html += '<div class="mod-head">';
-    html += '<div class="backrow"><a href="#/sec/ops">كل الوحدات</a><a href="#/">كل الأقسام</a></div>';
+    html += '<div class="backrow"><a href="#/sec/' + (m.sec === "cashier" ? "cashier" : "ops") + '">كل الوحدات</a><a href="#/">كل الأقسام</a></div>';
     html += '<div class="kicker"><span>' + esc(s.no + ") " + (s.ar || "")) + '</span><span class="dot"></span><span>' + esc(s.en || "") + "</span></div>";
     html += "<h1>" + esc(m.ar) + "</h1><div class=\"en\">" + esc(m.en) + "</div>";
     html += '<div class="tags">';
@@ -3230,7 +3320,7 @@ const COURSE = {
     if (mvids.length > 1) html += '<span class="chip video">فيديو × ' + mvids.length + "</span>";
     else if (mvids.length) html += '<span class="chip video">فيديو ' + esc(m.len || mvids[0].len || "") + "</span>";
     else html += '<span class="chip">الفيديو قريبًا</span>';
-    html += '<span class="chip">صفحة <span dir="ltr">' + esc(m.pages) + "</span> في الدليل</span>";
+    if (m.pages) html += '<span class="chip">صفحة <span dir="ltr">' + esc(m.pages) + "</span> في الدليل</span>";
     if (m.sop) html += '<span class="chip">بند <span dir="ltr">' + esc(m.sop) + "</span> في الدليل</span>";
     if (m.quiz && m.quiz.length) {
       html += isDone(m.id)
@@ -3440,6 +3530,7 @@ const COURSE = {
     if (seg[0] === "admin") { show("admin"); setTab(""); renderAdmin(); window.scrollTo(0, 0); return; }
     if (seg[0] === "sec" && seg[1]) {
       if (seg[1] === "ops") { show("home"); setTab("home"); renderHome(); window.scrollTo(0, 0); return; }
+      if (seg[1] === "cashier") { show("home"); setTab("home"); renderCashierHome(); window.scrollTo(0, 0); return; }
       show("soon"); setTab(""); renderSoon(seg[1]); window.scrollTo(0, 0);
       return;
     }
