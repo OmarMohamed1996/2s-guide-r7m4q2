@@ -297,6 +297,17 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background
 .card.pending h3 .ic{background:#fde9c2;color:#8a5a06}
 html[data-theme="dark"] .card.pending{border-color:#5a4519;background:linear-gradient(180deg,rgba(245,158,11,.08),transparent 70%)}
 .card.pending p{color:var(--ink)}
+html.gate-open{overflow:hidden}
+#authGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(180deg,#0b2440,#123a63);}
+#authGate .gate-card{width:100%;max-width:360px;background:var(--card,#fff);border-radius:18px;padding:26px 22px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center}
+#authGate .gate-logo{width:56px;height:56px;border-radius:14px;background:var(--navy,#0b2440);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+#authGate h2{margin:0 0 6px;font-size:19px}
+#authGate .gate-sub{margin:0 0 16px;font-size:13px;color:var(--muted,#5a6b7d)}
+#authGate label{display:block;text-align:right;font-size:13px;font-weight:700;margin-bottom:10px}
+#authGate input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--line,#d7dee7);border-radius:10px;font-family:inherit;font-size:16px;text-align:left;direction:ltr}
+#authGate input:focus{outline:none;border-color:var(--navy,#0b2440)}
+#authGate .gate-err{color:#b42318;background:#fdecea;border:1px solid #f5c2c0;border-radius:9px;padding:8px;font-size:13px;font-weight:700;margin:0 0 12px}
+#authGate .btn{width:100%;padding:12px;border:0;border-radius:11px;background:var(--navy,#0b2440);color:#fff;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .stepbar{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--ink);margin:18px 2px 8px}
 .stepno{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;flex:0 0 auto;margin-inline-end:6px}
 h4 .stepno{width:19px;height:19px;font-size:11px;vertical-align:middle}
@@ -3348,13 +3359,66 @@ const COURSE = {
 
   window.addEventListener("hashchange", route);
 
+  /* ---------------- gate ---------------- */
+  /* القائمة الوحيدة للأسماء المسموح لها. تتغير من مكان واحد لما يجي شيت الأسماء. */
+  var ACCESS = [
+    { u: "2110", p: "1551" }
+  ];
+  var LS_AUTH = "sop2s.auth.v1";
+
+  function isAuthed() {
+    try { return localStorage.getItem(LS_AUTH) === "1"; } catch (e) { return false; }
+  }
+
+  function showGate() {
+    var ov = document.createElement("div");
+    ov.id = "authGate";
+    ov.innerHTML =
+      '<div class="gate-card">' +
+        '<div class="gate-logo">2S</div>' +
+        '<h2>دليل الفرع التدريبي</h2>' +
+        '<p class="gate-sub">ادخل باسم المستخدم والباسورد اللي اتدفعلك.</p>' +
+        '<form id="gateForm" autocomplete="off">' +
+          '<label>اسم المستخدم<input id="gateUser" type="text" inputmode="numeric" autocomplete="off" required></label>' +
+          '<label>الباسورد<input id="gatePass" type="password" autocomplete="off" required></label>' +
+          '<div class="gate-err" id="gateErr" hidden>انت مش مسجل</div>' +
+          '<button type="submit" class="btn" id="gateBtn">دخول</button>' +
+        '</form>' +
+      '</div>';
+    document.body.appendChild(ov);
+    document.documentElement.classList.add("gate-open");
+    var f = document.getElementById("gateForm");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var u = (document.getElementById("gateUser").value || "").trim();
+      var p = (document.getElementById("gatePass").value || "").trim();
+      var ok = ACCESS.some(function (a) { return a.u === u && a.p === p; });
+      if (!ok) {
+        var er = document.getElementById("gateErr");
+        er.hidden = false;
+        document.getElementById("gatePass").value = "";
+        document.getElementById("gatePass").focus();
+        return;
+      }
+      try { localStorage.setItem(LS_AUTH, "1"); } catch (err) {}
+      ov.remove();
+      document.documentElement.classList.remove("gate-open");
+      boot();
+    });
+    document.getElementById("gateUser").focus();
+  }
+
+  function boot() {
+    syncThemeIcon();
+    store = loadStore();
+    saveStore();
+    renderHome();
+    route();
+    if (!store.seen) openSheet("name");
+  }
+
   /* ---------------- boot ---------------- */
-  syncThemeIcon();
-  store = loadStore();
-  saveStore();
-  renderHome();
-  route();
-  if (!store.seen) openSheet("name");
+  if (isAuthed()) boot(); else showGate();
 })();
 </script>
 </body>
