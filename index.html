@@ -2802,15 +2802,23 @@ const COURSE = {
       '<div class="tags"><span class="chip">للإدارة فقط</span></div></div>' +
       '<div class="card" id="admGate"><h3><span class="ic">' + IC.rules + "</span>مفتاح الإدارة</h3>" +
       '<p>اكتب مفتاح الإدارة لعرض متابعة المتدربين.</p>' +
-      '<div class="admform"><input id="admKey" type="password" placeholder="مفتاح الإدارة" autocomplete="off">' +
+      '<div class="admform"><input id="admUser" type="text" value="admin" autocomplete="username" placeholder="اسم المستخدم">' +
+      '<input id="admKey" type="password" placeholder="كلمة المرور" autocomplete="off">' +
       '<button class="btn" id="admGo" type="button">عرض</button></div>' +
-      '<div class="sheet-err" id="admErr" hidden>المفتاح غلط</div></div>' +
+      '<div class="sheet-err" id="admErr" hidden>اسم المستخدم أو كلمة المرور غلط</div></div>' +
       '<div id="admBody"></div>';
     var go = document.getElementById("admGo");
     var inp = document.getElementById("admKey");
+    var errBox = document.getElementById("admErr");
+    var uBox = document.getElementById("admUser");
     function submitKey() {
+      var u = ((uBox && uBox.value) || "").trim().toLowerCase();
       var k = (inp.value || "").trim();
-      if (!k) return;
+      if (!u || !k) return;
+      if (u !== "admin") {
+        if (errBox) errBox.hidden = false;
+        return;
+      }
       try { sessionStorage.setItem("sop2s.admkey", k); } catch (e) {}
       loadAdmin(k);
     }
