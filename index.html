@@ -4597,13 +4597,56 @@ const COURSE = {
       }
       if (err) err.hidden = true;
       var rows = data.rows || [];
-      body.innerHTML = '<div class="card"><h3><span class="ic">' + IC.cases + "</span>" + rows.length + " متدرب</h3>" +
-        '<div class="admtbl"><table><thead><tr><th>الاسم</th><th>المستخدم</th><th>القسم</th><th>الوحدة</th><th>%</th><th>أول ظهور</th><th>آخر ظهور</th></tr></thead><tbody>' +
-        rows.map(function (r) {
-          return "<tr><td>" + esc(r.name || "") + "</td><td>" + esc(r.username || "") + "</td><td>" + esc(r.section || "") +
-            "</td><td>" + esc(r.module || "") + "</td><td>" + esc(String(r.percentage || 0)) + "</td><td>" + esc(String(r.first_seen || "").slice(0, 16).replace("T", " ")) +
-            "</td><td>" + esc(String(r.last_seen || "").slice(0, 16).replace("T", " ")) + "</td></tr>";
-        }).join("") + "</tbody></table></div></div>";
+      var secs = TOP_SECTIONS.filter(function (x) { return modListFor(x.id).length > 0; });
+      var idx = {}, order = [];
+      function row_(id, name) {
+        if (!idx[id]) { idx[id] = { id: id, name: name || "", sec: {}, first: "", last: "", seen: false }; order.push(id); }
+        return idx[id];
+      }
+      rows.forEach(function (r) {
+        var id = String(r.username == null ? "" : r.username).trim();
+        if (!id) return;
+        var L = row_(id, r.name);
+        if (r.name) L.name = r.name;
+        var sc = String(r.section || "").trim();
+        if (sc) L.sec[sc] = Number(r.percentage) || 0;
+        var f = String(r.first_seen || ""), l = String(r.last_seen || "");
+        if (f && (!L.first || f < L.first)) L.first = f;
+        if (l && l > L.last) L.last = l;
+        if (sc) L.seen = true;
+      });
+      (data.users || []).forEach(function (u) {
+        var id = String(u.id == null ? "" : u.id).trim();
+        if (!id) return;
+        var L = row_(id, u.name);
+        if (u.name) L.name = u.name;
+      });
+      var learners = order.map(function (k) { return idx[k]; });
+      learners.forEach(function (L) {
+        var sum = 0, cnt = 0;
+        secs.forEach(function (x) {
+          var n = modListFor(x.id).length;
+          sum += ((L.sec[x.id] || 0) / 100) * n;
+          cnt += n;
+        });
+        L.overall = cnt ? Math.round((sum / cnt) * 100) : 0;
+      });
+      learners.sort(function (a, b) {
+        return (b.overall - a.overall) || String(a.name).localeCompare(String(b.name), "ar");
+      });
+      body.innerHTML = '<div class="card"><h3><span class="ic">' + IC.cases + "</span>" + learners.length + " متدرب</h3>" +
+        '<div class="admtbl"><table><thead><tr><th>الاسم</th><th>الكود</th>' +
+        secs.map(function (x) { return "<th>" + esc(x.ar) + "</th>"; }).join("") +
+        "<th>الإجمالي</th><th>آخر ظهور</th></tr></thead><tbody>" +
+        learners.map(function (L) {
+          return "<tr><td>" + esc(L.name || "") + "</td><td>" + esc(L.id) + "</td>" +
+            secs.map(function (x) {
+              var v = L.sec[x.id];
+              return "<td>" + (v === undefined ? '<span style="color:#9aa7b4">—</span>' : esc(String(v)) + "%") + "</td>";
+            }).join("") +
+            "<td><b>" + L.overall + "%</b></td><td>" + (L.last ? esc(String(L.last).slice(0, 16).replace("T", " ")) : "—") + "</td></tr>";
+        }).join("") + "</tbody></table></div>" +
+        '<div class="sheet-note">النسبة قدام كل قسم هي نسبة وحداته المكتملة، والإجمالي بيجمع كل الأقسام. «—» معناها إنه لسه ما بدأش القسم ده.</div></div>';
       delete window[cb];
     };
     var sc = document.createElement("script");
@@ -4835,24 +4878,15 @@ const COURSE = {
         '<div class="acts"><button class="btn" id="nameSave" type="button">يلا نبدأ</button></div>' +
         '<div class="sheet-err" id="nameErr" hidden>اكتب اسمك الحقيقي (حرفين على الأقل) عشان تكمل</div>';
     } else {
-      var rows = store.profiles.map(function (p) {
-        return '<div class="pitem' + (p.id === store.active ? " on" : "") + '">' +
-          '<span class="av">' + esc((p.name || "؟").charAt(0)) + "</span>" +
-          "<span>" + esc(p.name || "بدون اسم") + "</span>" +
-          '<span class="pv">' + profilePct(p.id) + "%</span>" +
-          (p.id === store.active ? "" : '<button type="button" data-switch="' + p.id + '">تبديل</button>') +
-          "</div>";
-      }).join("");
-      html = '<h3>تقدمك على الجهاز ده</h3>' +
-        '<p class="hint">التقدم محفوظ على المتصفح ده لوحده. لو الموبايل بيتشارك بين أكتر من حد، اعمل اسم جديد لكل واحد — كل اسم ليه تقدمه.</p>' +
-        '<label for="nameIn">اسمك</label>' +
-        '<input id="nameIn" type="text" maxlength="24" value="' + esc(nm) + '" placeholder="اكتب اسمك">' +
-        '<div class="acts"><button class="btn" id="nameSave" type="button">حفظ</button>' +
-        '<button class="btn ghost" id="whoNew" type="button">اسم جديد</button></div>' +
-        (store.profiles.length > 1 ? '<div class="plist">' + rows + "</div>" : "") +
+      var who = myName() || nm || "";
+      html = '<h3>حسابك</h3>' +
+        '<p class="hint">دخلت بكود المتدرب، والاسم بيتقرا من شيت الأسماء عند الإدارة.</p>' +
+        '<div class="pitem on"><span class="av">' + esc((who || "؟").charAt(0)) + "</span><span>" + esc(who || "بدون اسم") +
+        '</span><span class="pv">' + profilePct(store.active) + "%</span></div>" +
+        '<div class="sheet-note">كود المتدرب: <b>' + esc(currentUser() || "—") + "</b></div>" +
         '<div class="acts"><button class="btn ghost" id="whoReset" type="button">امسح تقدمي</button>' +
         '<button class="btn ghost" id="sheetClose" type="button">إغلاق</button></div>' +
-        '<div class="sheet-note">التقدم هنا على المتصفح ده بس، مش على سيرفر. لو حد فتح المنصة من موبايله أو متصفح تاني، هيبدأ من صفر بتقدمه هو.</div>';
+        '<div class="sheet-note">تقدمك بيتسجل باسمك في شيت المتابعة، وبيبان للإدارة من أي جهاز.</div>';
     }
     box.innerHTML = html;
     bg.classList.add("open");
@@ -5317,9 +5351,12 @@ const COURSE = {
   var TRACK_URL = "https://script.google.com/macros/s/AKfycbzVHjVtpSLF4fd5d1VDOu7GJlpeazWHb_b6JfWuFKlJkKF_4-UGXJMpgA4ArZ-uqlgS/exec";
   var LS_USER = "sop2s.user.v1";
 
+  var LS_UNAME = "sop2s.uname.v1";
   function currentUser() { try { return localStorage.getItem(LS_USER) || ""; } catch (e) { return ""; } }
   function setUser(u) { try { localStorage.setItem(LS_USER, u); } catch (e) {} }
-  function myName() { try { return activeProfile().name || ""; } catch (e) { return ""; } }
+  function storedName() { try { return localStorage.getItem(LS_UNAME) || ""; } catch (e) { return ""; } }
+  function setStoredName(n) { try { localStorage.setItem(LS_UNAME, n || ""); } catch (e) {} }
+  function myName() { return storedName(); }
 
   function deviceId() {
     var k = "sop2s.did.v1";
@@ -5349,11 +5386,26 @@ const COURSE = {
   }
 
   /* ---------------- gate ---------------- */
-  /* القائمة الوحيدة للأسماء المسموح لها. تتغير من مكان واحد لما يجي شيت الأسماء. */
-  var ACCESS = [
-    { u: "2110", p: "1551" }
-  ];
+  /* الدخول بكود المتدرب والباسورد، والتحقق من شيت الأسماء على السيرفر. */
   var LS_AUTH = "sop2s.auth.v1";
+
+  function apiLogin(id, pass, cb) {
+    if (!TRACK_URL) { cb({ ok: false, error: "no_api" }); return; }
+    var name = "lgcb" + Date.now() + Math.floor(Math.random() * 1000);
+    var done = false;
+    function finish(d) {
+      if (done) return;
+      done = true;
+      try { delete window[name]; } catch (e) {}
+      cb(d || {});
+    }
+    window[name] = finish;
+    var sc = document.createElement("script");
+    sc.src = TRACK_URL + "?action=login&id=" + encodeURIComponent(id) + "&pass=" + encodeURIComponent(pass) + "&callback=" + name;
+    sc.onerror = function () { finish({ ok: false, error: "net" }); };
+    document.body.appendChild(sc);
+    setTimeout(function () { finish({ ok: false, error: "timeout" }); }, 15000);
+  }
 
   function isAuthed() {
     try { return localStorage.getItem(LS_AUTH) === "1"; } catch (e) { return false; }
@@ -5366,11 +5418,11 @@ const COURSE = {
       '<div class="gate-card">' +
         '<div class="gate-logo">2S</div>' +
         '<h2>دليل الفرع التدريبي</h2>' +
-        '<p class="gate-sub">ادخل باسم المستخدم والباسورد اللي اتدفعلك.</p>' +
+        '<p class="gate-sub">ادخل بكود المتدرب والباسورد اللي اتدفعلك.</p>' +
         '<form id="gateForm" autocomplete="off">' +
-          '<label>اسم المستخدم<input id="gateUser" type="text" inputmode="numeric" autocomplete="off" required></label>' +
+          '<label>كود المتدرب<input id="gateUser" type="text" inputmode="numeric" autocomplete="off" required></label>' +
           '<label>الباسورد<input id="gatePass" type="password" autocomplete="off" required></label>' +
-          '<div class="gate-err" id="gateErr" hidden>انت مش مسجل</div>' +
+          '<div class="gate-err" id="gateErr" hidden>الكود أو الباسورد غلط</div>' +
           '<button type="submit" class="btn" id="gateBtn">دخول</button>' +
         '</form>' +
       '</div>';
@@ -5381,19 +5433,31 @@ const COURSE = {
       e.preventDefault();
       var u = (document.getElementById("gateUser").value || "").trim();
       var p = (document.getElementById("gatePass").value || "").trim();
-      var ok = ACCESS.some(function (a) { return a.u === u && a.p === p; });
-      if (!ok) {
-        var er = document.getElementById("gateErr");
-        er.hidden = false;
-        document.getElementById("gatePass").value = "";
-        document.getElementById("gatePass").focus();
-        return;
-      }
-      try { localStorage.setItem(LS_AUTH, "1"); } catch (err) {}
-      setUser(u);
-      ov.remove();
-      document.documentElement.classList.remove("gate-open");
-      boot();
+      var er = document.getElementById("gateErr");
+      var btn = document.getElementById("gateBtn");
+      if (!u || !p) return;
+      er.hidden = true;
+      btn.disabled = true;
+      btn.textContent = "بيدخل…";
+      apiLogin(u, p, function (res) {
+        btn.disabled = false;
+        btn.textContent = "دخول";
+        if (!res || !res.ok) {
+          er.textContent = (res && (res.error === "net" || res.error === "timeout" || res.error === "no_api"))
+            ? "مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تاني."
+            : "الكود أو الباسورد غلط";
+          er.hidden = false;
+          document.getElementById("gatePass").value = "";
+          document.getElementById("gatePass").focus();
+          return;
+        }
+        try { localStorage.setItem(LS_AUTH, "1"); } catch (err) {}
+        setUser(res.id || u);
+        setStoredName(res.name || "");
+        ov.remove();
+        document.documentElement.classList.remove("gate-open");
+        boot();
+      });
     });
     document.getElementById("gateUser").focus();
   }
@@ -5402,9 +5466,18 @@ const COURSE = {
     syncThemeIcon();
     store = loadStore();
     saveStore();
+    var nm0 = storedName();
+    if (nm0) { activeProfile().name = nm0; store.seen = true; saveStore(); }
     renderHome();
     route();
-    if (!store.seen) openSheet("name");
+    if (nm0) {
+      try {
+        if (!sessionStorage.getItem("sop2s.loginSent")) {
+          sessionStorage.setItem("sop2s.loginSent", "1");
+          track({ section: "", module: "دخول المنصة", pct: progressPct(), event: "login" });
+        }
+      } catch (e) {}
+    }
   }
 
   /* ---------------- logout ---------------- */
