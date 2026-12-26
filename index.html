@@ -4273,6 +4273,7 @@ const COURSE = {
         "sec": "pk",
         "ar": "مقدمة وأهداف السلسلة",
         "en": "Introduction & Objectives",
+        "path": ["women", "inner"],
         "srcNote": "إعداد إدارة الفرع، ديسمبر ٢٠٢٦. سلسلة منتجات داخلي حريمي.",
         "videos": [
             { "unit": 1, "title": "مقدمة وأهداف السلسلة", "video": "videos/pk-01-intro-clean.mp4", "poster": "videos/pk-01-intro-clean.jpg", "len": "51 ثانية",
@@ -4760,7 +4761,7 @@ const COURSE = {
   /* ---------------- sections ---------------- */
   var TOP_SECTIONS = [
     { id: "ops", ar: "SOP Audit", en: "الأوديت والتشغيل", ready: true },
-    { id: "pk", ar: "PK — منتجات داخلي حريمي", en: "Innerwear", desc: "سلسلة منتجات داخلي حريمي: الخامات والمقاسات والموديلات، وإزاي تساعد العميلة تختار الصح. من إدارة الفرع.", ready: true },
+    { id: "pk", ar: "PK", en: "Product Knowledge", desc: "معرفة المنتج: حريمي، رجالي، أطفالى، وإكسيسوارات — وداخل كل قسم داخلي وخارجي.", ready: true },
     { id: "odoo", ar: "Odoo", en: "", ready: false },
     { id: "vm", ar: "VM", en: "", ready: false },
     { id: "sahla", ar: "Sahla", en: "", ready: false },
@@ -4775,6 +4776,89 @@ const COURSE = {
   function topSecById(id) { for (var i = 0; i < TOP_SECTIONS.length; i++) if (TOP_SECTIONS[i].id === id) return TOP_SECTIONS[i]; return null; }
   function secPct(id) { return modListFor(id).length ? pctFor(id) : 0; }
   function secMods(id) { return modListFor(id).length; }
+
+  /* شجرة قسم PK: أربعة أقسام، وداخل كل قسم داخلي/خارجي */
+  var PK_TREE = [
+    { id: "women", ar: "حريمي", en: "Women", subs: [{ id: "inner", ar: "داخلي", en: "Inner" }, { id: "outer", ar: "خارجي", en: "Outer" }] },
+    { id: "men", ar: "رجالي", en: "Men", subs: [{ id: "inner", ar: "داخلي", en: "Inner" }, { id: "outer", ar: "خارجي", en: "Outer" }] },
+    { id: "kids", ar: "أطفالى", en: "Kids", subs: [{ id: "inner", ar: "داخلي", en: "Inner" }, { id: "outer", ar: "خارجي", en: "Outer" }] },
+    { id: "acc", ar: "إكسيسوارات", en: "Accessories", subs: [] }
+  ];
+  function pkNode(id) {
+    for (var i = 0; i < PK_TREE.length; i++) if (PK_TREE[i].id === id) return PK_TREE[i];
+    return null;
+  }
+  function pkMods(sub, leaf) {
+    return PKMODS.filter(function (m) {
+      var p = m.path || [];
+      if (p[0] !== sub) return false;
+      if (!leaf) return true;
+      return (p[1] || "") === leaf;
+    });
+  }
+  function emptyCard(txt) {
+    return '<div class="card"><h3><span class="ic">' + IC.info + "</span>القسم ده فاضي دلوقتي</h3>" +
+      "<p>" + (txt || "المحتوى هيضاف هنا أول ما يوصل من إدارة الفرع.") + "</p></div>";
+  }
+  function pkCard(href, ar, en, n) {
+    return '<a class="seccard' + (n ? "" : " soon") + '" href="' + href + '">' +
+      '<div class="sec-main"><div class="sec-t">' + esc(ar) + "</div>" +
+      (en ? '<div class="sec-e">' + esc(en) + "</div>" : "") +
+      '<div class="sec-meta">' + (n ? (n + " وحدة") : "فاضي") + "</div></div>" +
+      '<div class="sec-pct">' + (n ? n : "—") + "</div></a>";
+  }
+
+  function renderPkHome() {
+    var html = '<div class="backrow"><a href="#/">كل الأقسام</a></div>' +
+      '<div class="hero hero-sec"><div class="eyebrow">2S HOME WEAR · PK</div>' +
+      "<h1>معرفة المنتج</h1><p>أربعة أقسام، وداخل كل قسم داخلي وخارجي. المحتوى بيتضاف أول ما يوصل من إدارة الفرع.</p></div>" +
+      '<div class="mod-list">' + PK_TREE.map(function (x) {
+        return pkCard("#/pk/" + x.id, x.ar, x.en, pkMods(x.id).length);
+      }).join("") + "</div>";
+    $("#homeList").innerHTML = html;
+    var sm = $("#statMods"); if (sm) sm.textContent = PKMODS.length;
+    var sv = $("#statVids"); if (sv) sv.textContent = "0";
+    var sq = $("#statQs"); if (sq) sq.textContent = "0";
+    renderProgress();
+    syncDoneUI();
+  }
+
+  function renderPkSub(subId) {
+    var x = pkNode(subId);
+    if (!x) { location.hash = "#/pk"; return; }
+    var head = '<div class="backrow"><a href="#/pk">قسم PK</a></div>' +
+      '<div class="hero hero-sec"><div class="eyebrow">PK · ' + esc(x.en) + "</div><h1>" + esc(x.ar) + "</h1></div>";
+    if (!x.subs.length) { renderPkList(subId, "", head); return; }
+    var html = head + '<div class="mod-list">' + x.subs.map(function (l) {
+      return pkCard("#/pk/" + subId + "/" + l.id, l.ar, l.en, pkMods(subId, l.id).length);
+    }).join("") + "</div>";
+    $("#homeList").innerHTML = html;
+    var sm = $("#statMods"); if (sm) sm.textContent = pkMods(subId).length;
+    var sv = $("#statVids"); if (sv) sv.textContent = "0";
+    var sq = $("#statQs"); if (sq) sq.textContent = "0";
+    renderProgress();
+    syncDoneUI();
+  }
+
+  function renderPkList(subId, leafId, head) {
+    var x = pkNode(subId);
+    var list = pkMods(subId, leafId);
+    var leaf = null;
+    if (x && leafId) for (var i = 0; i < x.subs.length; i++) if (x.subs[i].id === leafId) leaf = x.subs[i];
+    if (!head) {
+      head = '<div class="backrow"><a href="#/pk/' + subId + '">' + esc(x ? x.ar : "PK") + "</a></div>" +
+        '<div class="hero hero-sec"><div class="eyebrow">PK · ' + esc(x ? x.en : "") + "</div>" +
+        "<h1>" + esc(x ? x.ar : "") + (leaf ? " — " + esc(leaf.ar) : "") + "</h1></div>";
+    }
+    $("#homeList").innerHTML = head + (list.length
+      ? '<div class="mod-list">' + list.map(modCard).join("") + "</div>"
+      : emptyCard());
+    var sm = $("#statMods"); if (sm) sm.textContent = list.length;
+    var sv = $("#statVids"); if (sv) sv.textContent = "0";
+    var sq = $("#statQs"); if (sq) sq.textContent = "0";
+    renderProgress();
+    syncDoneUI();
+  }
 
   function renderSections() {
     var html = TOP_SECTIONS.map(function (sc) {
@@ -5539,8 +5623,17 @@ const COURSE = {
     if (seg[0] === "admin") { show("admin"); setTab(""); renderAdmin(); window.scrollTo(0, 0); return; }
     if (seg[0] === "sec" && seg[1]) {
       if (seg[1] === "ops") { show("home"); setTab("home"); renderHome(); window.scrollTo(0, 0); return; }
+      if (seg[1] === "pk") { location.hash = "#/pk"; return; }
       if (modListFor(seg[1]).length) { show("home"); setTab("home"); renderSecHome(seg[1]); window.scrollTo(0, 0); return; }
       show("soon"); setTab(""); renderSoon(seg[1]); window.scrollTo(0, 0);
+      return;
+    }
+    if (seg[0] === "pk") {
+      show("home"); setTab("home");
+      if (!seg[1]) renderPkHome();
+      else if (!seg[2]) renderPkSub(seg[1]);
+      else renderPkList(seg[1], seg[2]);
+      window.scrollTo(0, 0);
       return;
     }
     if (seg[0] === "module" && seg[1]) {
