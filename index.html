@@ -321,6 +321,10 @@ html.gate-open{overflow:hidden}
 .vframe video::-webkit-media-controls-enclosure{overflow:hidden}
 video,img{-webkit-user-drag:none;user-select:none}
 html.away body{filter:blur(7px) brightness(.72);transition:filter .25s ease}
+.cards-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
+.cardthumb{position:relative;flex:0 0 auto;scroll-snap-align:start;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line,#e3e8ee);background:#fff}
+.cardthumb img{display:block;width:150px;height:267px;object-fit:cover}
+.cardthumb .ctnum{position:absolute;top:6px;right:6px;background:rgba(9,18,32,.72);color:#fff;font:800 11px/1 system-ui,sans-serif;padding:4px 7px;border-radius:999px}
 .admtbl{overflow-x:auto;margin-top:10px}
 .admtbl table{width:100%;border-collapse:collapse;font-size:12.5px}
 .admtbl th,.admtbl td{border-bottom:1px solid var(--line,#e3e8ee);padding:7px 6px;text-align:right;white-space:nowrap}
@@ -4261,6 +4265,52 @@ const COURSE = {
     ]
     }
 ],
+  /* ================= قسم منتجات داخلي حريمي (PK) ================= */
+  pk: [
+    {
+        "id": "p1",
+        "no": 1,
+        "sec": "pk",
+        "ar": "مقدمة وأهداف السلسلة",
+        "en": "Introduction & Objectives",
+        "srcNote": "إعداد إدارة الفرع، ديسمبر ٢٠٢٦. سلسلة منتجات داخلي حريمي.",
+        "videos": [
+            { "unit": 1, "title": "مقدمة وأهداف السلسلة", "video": "videos/pk-01-intro.mp4", "poster": "videos/pk-01-intro.jpg", "len": "51 ثانية",
+              "summary": "ليه معرفة المنتج أساس البيع الناجح، والأهداف الستة للسلسلة، والهدف النهائي: العميلة تلاقي المنتج الصح لاحتياجها وتخرج من الفرع وهي راضية." }
+        ],
+        "cards": { "dir": "cards/pk/01", "n": 5, "note": "خمس كروت: الغلاف، ليه السلسلة، وستة أهداف التدريب في كارتين، وكارت الهدف النهائي. دوس على أي كارت يفتح بحجمه الكامل." },
+        "summary": "معرفة المنتج هي أساس البيع الناجح في المنتجات الداخلية الحريمية: الخامة والمقاس والاستخدام. السلسلة ليها ستة أهداف، والهدف النهائي إن العميلة تلاقي عندنا المنتج الصح لاحتياجها وتخرج راضية.",
+        "plain": [
+            "السلسلة دي عن المنتجات الداخلية الحريمية، وهدفها الأول إن البائع يعرف المنتج اللي بيبيعه: خامته، ومقاسه، والاستخدام المناسب له. لما تعرف الثلاثة دول بتتكلم بثقة، والعميلة بتحس إنك فاهم اللي بتقدمه.",
+            "أهداف التدريب ستة: التعرف على مجموعات الملابس الداخلية الحريمية، وفهم أنواع الخامات وخصائصها، والتمييز بين الموديلات واستخداماتها، وتحديد المقاسات المناسبة، ومساعدة العميلة على اختيار المنتج الأنسب لاحتياجاتها، وتطوير مهارات البيع وتحسين تجربة العميلة.",
+            "والهدف النهائي مش إننا نبيع أي حاجة، لكن إن العميلة تلاقي عندنا المنتج الصح لاحتياجها وتخرج من الفرع وهي راضية."
+        ],
+        "steps": [
+            "<b>الخامة:</b> تعرف منها الخصيصة اللي بتبيع — القطن، والمطاط، والدانتيال، وكل واحدة بتفرق في الراحة والاستخدام.",
+            "<b>المقاس:</b> تعرف تظبط المقاس من أول مرة، من غير ما العميلة تجرب خمس مقاسات.",
+            "<b>الاستخدام:</b> تعرف توصل الموديل لمين — للاستخدام اليومي، أو الرياضة، أو المناسبات، أو النوم.",
+            "<b>الهدف النهائي:</b> العميلة تلاقي المنتج الصح لاحتياجها وتخرج من الفرع وهي راضية."
+        ],
+        "rules": [
+            "معرفة المنتج أساس البيع الناجح: خامة، مقاس، استخدام.",
+            "الستة أهداف هي خريطة السلسلة كلها.",
+            "الهدف النهائي رضا العميلة، مش بس إتمام البيع."
+        ],
+        "quiz": [
+            { "q": "إيه أساس البيع الناجح في المنتجات الداخلية الحريمية؟", "opts": ["السعر المنخفض", "معرفة المنتج: الخامة والمقاس والاستخدام", "الخصم", "سرعة الكلام"], "a": 1,
+              "why": "كارت «معرفة المنتج أساس البيع الناجح»: الخامة والمقاس والاستخدام." },
+            { "q": "كم هدف للتدريب في السلسلة؟", "opts": ["ثلاثة", "أربعة", "ستة", "عشرة"], "a": 2,
+              "why": "كروت الأهداف: ستة أهداف تدريب." },
+            { "q": "إيه أول هدف من أهداف التدريب؟", "opts": ["تحديد المقاسات", "التعرف على مجموعات الملابس الداخلية الحريمية", "تحسين تجربة العميلة", "التمييز بين الموديلات"], "a": 1,
+              "why": "الهدف الأول: التعرف على مجموعات الملابس الداخلية الحريمية." },
+            { "q": "العميلة مش عارفة مقاسها، التدريب بيعلمك إيه؟", "opts": ["تسيبها تختار لوحدها", "تحديد المقاس المناسب ليها", "تبيعها أكبر مقاس", "تحولها لفرع تاني"], "a": 1,
+              "why": "الهدف الرابع: تحديد المقاسات المناسبة." },
+            { "q": "إيه الهدف النهائي للسلسلة؟", "opts": ["زيادة عدد القطع في الفاتورة", "إن العميلة تلاقي المنتج الصح لاحتياجها وتخرج راضية", "إن البائع يحفظ الكتالوج", "تقليل عدد الزوار"], "a": 1,
+              "why": "كارت الهدف النهائي: العميلة تلاقي عندنا المنتج الصح لاحتياجها وتخرج من الفرع وهي راضية." }
+        ]
+    }
+],
+
 
   /* ================= بنك الأسئلة ================= */
   questions: [
@@ -4377,16 +4427,17 @@ const COURSE = {
   var CMODS = COURSE.cashier || [];
   var JMODS = COURSE.journey || [];
   var EMODS = COURSE.email || [];
+  var PKMODS = COURSE.pk || [];
   var DMODS = COURSE.jd || [];
   var KMODS = COURSE.kpis || [];
-  var ALL_MODS = MODS.concat(CMODS).concat(JMODS).concat(EMODS).concat(DMODS).concat(KMODS);
+  var ALL_MODS = MODS.concat(CMODS).concat(JMODS).concat(EMODS).concat(DMODS).concat(KMODS).concat(PKMODS);
   var QS = COURSE.questions;
   var SECS = COURSE.sections;
   var byId = {}, secById = {}, qById = {};
   ALL_MODS.forEach(function (m) { byId[m.id] = m; });
   SECS.forEach(function (s) { secById[s.id] = s; });
   QS.forEach(function (q) { qById[q.id] = q; });
-  var SEC_MODS = { ops: MODS, cashier: CMODS, journey: JMODS, email: EMODS, jd: DMODS, kpis: KMODS };
+  var SEC_MODS = { ops: MODS, cashier: CMODS, journey: JMODS, email: EMODS, jd: DMODS, kpis: KMODS, pk: PKMODS };
   var MOD_INDEX = {};
   ALL_MODS.forEach(function (m, i) { MOD_INDEX[m.id] = i; });
   var SEC_INDEX = {};
@@ -4709,7 +4760,7 @@ const COURSE = {
   /* ---------------- sections ---------------- */
   var TOP_SECTIONS = [
     { id: "ops", ar: "SOP Audit", en: "الأوديت والتشغيل", ready: true },
-    { id: "pk", ar: "PK", en: "", ready: false },
+    { id: "pk", ar: "PK — منتجات داخلي حريمي", en: "Innerwear", desc: "سلسلة منتجات داخلي حريمي: الخامات والمقاسات والموديلات، وإزاي تساعد العميلة تختار الصح. من إدارة الفرع.", ready: true },
     { id: "odoo", ar: "Odoo", en: "", ready: false },
     { id: "vm", ar: "VM", en: "", ready: false },
     { id: "sahla", ar: "Sahla", en: "", ready: false },
@@ -4918,6 +4969,21 @@ const COURSE = {
     if (m.videos && m.videos.length) return m.videos;
     if (m.status === "video" && m.video) return [{ unit: m.unit, video: m.video, poster: m.poster, len: m.len }];
     return [];
+  }
+
+  function cardsBlock(m) {
+    var c = m.cards;
+    if (!c || !c.n) return "";
+    var imgs = [];
+    for (var i = 1; i <= c.n; i++) {
+      var n = (i < 10 ? "0" : "") + i;
+      imgs.push('<a class="cardthumb" href="' + esc(c.dir + "/" + n + ".png") + '" target="_blank" rel="noopener">' +
+        '<img loading="lazy" src="' + esc(c.dir + "/" + n + ".png") + '" alt="كارت ' + i + ' من ' + c.n + '" draggable="false">' +
+        '<span class="ctnum">' + i + "</span></a>");
+    }
+    return '<div class="card cardsbox"><h3><span class="ic">' + IC.steps + "</span>كروت الوحدة <span class='chip'>" + c.n + " كارت</span></h3>" +
+      '<div class="cards-strip">' + imgs.join("") + "</div>" +
+      '<div class="sheet-note">' + (c.note || "دوس على أي كارت يفتح بحجمه الكامل.") + "</div></div>";
   }
 
   function videoBlock(m) {
@@ -5261,6 +5327,7 @@ const COURSE = {
 
     html += srcBlock(m);
     html += videoBlock(m);
+    html += cardsBlock(m);
     html += plainBlock(m);
     html += formsBlock(m);
 
