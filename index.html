@@ -5321,10 +5321,23 @@ const COURSE = {
   function setUser(u) { try { localStorage.setItem(LS_USER, u); } catch (e) {} }
   function myName() { try { return activeProfile().name || ""; } catch (e) { return ""; } }
 
+  function deviceId() {
+    var k = "sop2s.did.v1";
+    try {
+      var v = localStorage.getItem(k);
+      if (!v) {
+        v = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(k, v);
+      }
+      return v;
+    } catch (e) { return ""; }
+  }
+
   function track(payload) {
     if (!TRACK_URL) return;
     payload.username = currentUser();
     payload.name = myName();
+    payload.uid = deviceId();
     try {
       fetch(TRACK_URL, {
         method: "POST",
